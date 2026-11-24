@@ -1,0 +1,679 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<!--Beispieldatei mit frei erfundenen Daten für Calls Wrapped-->
+<calls count="675" backup_set="beispiel" type="full">
+  <call number="+4915111111111" duration="0" date="1767270300000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.01.2026 12:25:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="90" date="1767257880000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.01.2026 08:58:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1878" date="1767256500000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.01.2026 08:35:00" contact_name="Oma" />
+  <call number="+493044444444" duration="562" date="1767355320000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.01.2026 12:02:00" contact_name="Oma" />
+  <call number="+493044444444" duration="1469" date="1767472800000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.01.2026 20:40:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="776" date="1767554580000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.01.2026 19:23:00" contact_name="Ben" />
+  <call number="+493044444444" duration="545" date="1767557940000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.01.2026 20:19:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1273" date="1767641160000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.01.2026 19:26:00" contact_name="Mama" />
+  <call number="+493044444444" duration="1431" date="1767648120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.01.2026 21:22:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="3335" date="1767733440000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.01.2026 21:04:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="510" date="1767820920000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.01.2026 21:22:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1021" date="1767773580000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.01.2026 08:13:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="2199" date="1767813900000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.01.2026 19:25:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="325" date="1767899640000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.01.2026 19:14:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="602" date="1767901980000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.01.2026 19:53:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="251" date="1767903600000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.01.2026 20:20:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="0" date="1768033800000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.01.2026 08:30:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1371" date="1768048080000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.01.2026 12:28:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="202" date="1768048440000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.01.2026 12:34:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="219" date="1768155720000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.01.2026 18:22:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="761" date="1768154700000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.01.2026 18:05:00" contact_name="Ben" />
+  <call number="+493044444444" duration="702" date="1768165800000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.01.2026 21:10:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="3975" date="1768254900000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.01.2026 21:55:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1210" date="1768221240000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.01.2026 12:34:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="378" date="1768308720000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.01.2026 12:52:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1151" date="1768338060000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.01.2026 21:01:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="349" date="1768425720000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.01.2026 21:22:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="3684" date="1768393800000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.01.2026 12:30:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="454" date="1768598460000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.01.2026 21:21:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="0" date="1768565400000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.01.2026 12:10:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1493" date="1768597740000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.01.2026 21:09:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="2008" date="1768680480000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.01.2026 20:08:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="841" date="1768687140000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.01.2026 21:59:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="0" date="1768681560000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.01.2026 20:26:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="3006" date="1768825980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.01.2026 12:33:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="257" date="1768825800000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.01.2026 12:30:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="223" date="1768911420000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.01.2026 12:17:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1019" date="1768897680000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.01.2026 08:28:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="282" date="1769028960000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.01.2026 20:56:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2406" date="1769023680000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.01.2026 19:28:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="314" date="1769021400000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.01.2026 18:50:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2960" date="1768998540000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.01.2026 12:29:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="207" date="1769110320000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.01.2026 19:32:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1015" date="1769104860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.01.2026 18:01:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2659" date="1769155620000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.01.2026 08:07:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="170" date="1769198040000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.01.2026 19:54:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="3791" date="1769244660000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.01.2026 08:51:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="665" date="1769256240000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.01.2026 12:04:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="380" date="1769375700000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.01.2026 21:15:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="735" date="1769461860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.01.2026 21:11:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="363" date="1769454360000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.01.2026 19:06:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="2105" date="1769516040000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.01.2026 12:14:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="0" date="1769536980000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.01.2026 18:03:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="690" date="1769587500000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.01.2026 08:05:00" contact_name="Mama" />
+  <call number="+493044444444" duration="469" date="1769602200000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.01.2026 12:10:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1281" date="1769676960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.01.2026 08:56:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="879" date="1769719740000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.01.2026 20:49:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="248" date="1769761140000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.01.2026 08:19:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="3572" date="1769885160000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="31.01.2026 18:46:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="180" date="1769896620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="31.01.2026 21:57:00" contact_name="Ben" />
+  <call number="+493044444444" duration="915" date="1769981820000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.02.2026 21:37:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="320" date="1770064980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.02.2026 20:43:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2061" date="1770065820000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.02.2026 20:57:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1696" date="1770022440000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.02.2026 08:54:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="4329" date="1770145440000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.02.2026 19:04:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="586" date="1770230460000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.02.2026 18:41:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="864" date="1770230580000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.02.2026 18:43:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1307" date="1770233340000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.02.2026 19:29:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="2358" date="1770316140000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.02.2026 18:29:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="97" date="1770293040000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.02.2026 12:04:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="1649" date="1770451800000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.02.2026 08:10:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="60" date="1770467160000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.02.2026 12:26:00" contact_name="Ben" />
+  <call number="+493044444444" duration="874" date="1770490380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.02.2026 18:53:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2948" date="1770580080000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.02.2026 19:48:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="662" date="1770575220000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.02.2026 18:27:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="563" date="1770758760000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.02.2026 21:26:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1140" date="1770713880000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.02.2026 08:58:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="268" date="1770844500000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.02.2026 21:15:00" contact_name="Ben" />
+  <call number="+493044444444" duration="3163" date="1770811440000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.02.2026 12:04:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="113" date="1770899700000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.02.2026 12:35:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2518" date="1770898980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.02.2026 12:23:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="438" date="1771012020000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.02.2026 19:47:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1135" date="1771006080000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.02.2026 18:08:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="110" date="1771008840000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.02.2026 18:54:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="1789" date="1771057500000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.02.2026 08:25:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="261" date="1771056840000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.02.2026 08:14:00" contact_name="Ben" />
+  <call number="+4917033333333" duration="373" date="1771188540000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.02.2026 20:49:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="929" date="1771245600000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.02.2026 12:40:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1976" date="1771229940000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.02.2026 08:19:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="154" date="1771272000000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.02.2026 20:00:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="1669" date="1771331700000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.02.2026 12:35:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="171" date="1771352040000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.02.2026 18:14:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1133" date="1771417140000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.02.2026 12:19:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="441" date="1771533060000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.02.2026 20:31:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="0" date="1771531740000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.02.2026 20:09:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="326" date="1771531740000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.02.2026 20:09:00" contact_name="Ben" />
+  <call number="+493044444444" duration="730" date="1771538160000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.02.2026 21:56:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="4774" date="1771612920000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.02.2026 18:42:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="104" date="1771575420000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.02.2026 08:17:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="0" date="1771699920000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.02.2026 18:52:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="107" date="1771707480000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.02.2026 20:58:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1545" date="1771709160000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.02.2026 21:26:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="142" date="1771748160000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.02.2026 08:16:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="4358" date="1771785540000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.02.2026 18:39:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="998" date="1771796880000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.02.2026 21:48:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="504" date="1771873860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.02.2026 19:11:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="780" date="1771957740000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.02.2026 18:29:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2375" date="1771935300000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.02.2026 12:15:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="305" date="1771962960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.02.2026 19:56:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="238" date="1772054880000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.02.2026 21:28:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="386" date="1772052840000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.02.2026 20:54:00" contact_name="Ben" />
+  <call number="+493044444444" duration="718" date="1772043780000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.02.2026 18:23:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="268" date="1772132160000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.02.2026 18:56:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="0" date="1772136840000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.02.2026 20:14:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="436" date="1772093160000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.02.2026 08:06:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1956" date="1772128920000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.02.2026 18:02:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2474" date="1772223360000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.02.2026 20:16:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="201" date="1772215740000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.02.2026 18:09:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="1554" date="1772307300000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.02.2026 19:35:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2374" date="1772309100000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.02.2026 20:05:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="666" date="1772314560000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.02.2026 21:36:00" contact_name="Ben" />
+  <call number="+493044444444" duration="753" date="1772305980000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.02.2026 19:13:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1995" date="1772366880000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.03.2026 12:08:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1207" date="1772398740000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.03.2026 20:59:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="158" date="1772480880000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.03.2026 19:48:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="1939" date="1772527080000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.03.2026 08:38:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="147" date="1772541540000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.03.2026 12:39:00" contact_name="Ben" />
+  <call number="+493044444444" duration="657" date="1772568600000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.03.2026 20:10:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="0" date="1772657580000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.03.2026 20:53:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1495" date="1772656140000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.03.2026 20:29:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1557" date="1772745780000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.03.2026 21:23:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1128" date="1772713680000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.03.2026 12:28:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="224" date="1772799720000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.03.2026 12:22:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="846" date="1772831280000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.03.2026 21:08:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="7577" date="1772884860000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.03.2026 12:01:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="115" date="1772911080000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.03.2026 19:18:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1131" date="1772914620000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.03.2026 20:17:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="392" date="1772992920000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.03.2026 18:02:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2706" date="1772996220000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.03.2026 18:57:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1303" date="1772996100000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.03.2026 18:55:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="421" date="1773088800000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.03.2026 20:40:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="874" date="1773058980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.03.2026 12:23:00" contact_name="Lisa Beispiel" />
+  <call number="+4915222222222" duration="561" date="1773176340000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.03.2026 20:59:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="93" date="1773174180000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.03.2026 20:23:00" contact_name="Ben" />
+  <call number="+493044444444" duration="575" date="1773131760000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.03.2026 08:36:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="167" date="1773262380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.03.2026 20:53:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1022" date="1773263340000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.03.2026 21:09:00" contact_name="Oma" />
+  <call number="+4921155555555" duration="0" date="1773265920000" type="5" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.03.2026 21:52:00" contact_name="(Unknown)" />
+  <call number="+4915111111111" duration="158" date="1773388920000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.03.2026 08:02:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="390" date="1773429120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.03.2026 19:12:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1133" date="1773432660000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.03.2026 20:11:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="373" date="1773515100000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.03.2026 19:05:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="4491" date="1773475620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.03.2026 08:07:00" contact_name="Lisa Beispiel" />
+  <call number="+4915222222222" duration="611" date="1773605760000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.03.2026 20:16:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="372" date="1773579180000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.03.2026 12:53:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="1596" date="1773698280000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.03.2026 21:58:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="0" date="1773750300000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.03.2026 12:25:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="917" date="1773823140000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.03.2026 08:39:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="161" date="1773866880000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.03.2026 20:48:00" contact_name="Ben" />
+  <call number="+493044444444" duration="903" date="1773867900000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.03.2026 21:05:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="670" date="1773944460000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.03.2026 18:21:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="724" date="1773946140000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.03.2026 18:49:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1982" date="1773946860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.03.2026 19:01:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1597" date="1773995760000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.03.2026 08:36:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="411" date="1774035420000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.03.2026 19:37:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="0" date="1774127640000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.03.2026 21:14:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="179" date="1774128900000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.03.2026 21:35:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1586" date="1774127100000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.03.2026 21:05:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="776" date="1774211520000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.03.2026 20:32:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="536" date="1774210800000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.03.2026 20:20:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="332" date="1774302540000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.03.2026 21:49:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="73" date="1774441200000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.03.2026 12:20:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1088" date="1774440540000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.03.2026 12:09:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="212" date="1774529760000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.03.2026 12:56:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="443" date="1774613760000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.03.2026 12:16:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="719" date="1774615320000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.03.2026 12:42:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="0" date="1774721760000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.03.2026 18:16:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="540" date="1774727100000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.03.2026 19:45:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2769" date="1774726380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.03.2026 19:33:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="163" date="1774771320000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.03.2026 08:02:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="122" date="1774807560000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.03.2026 18:06:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2049" date="1774809180000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.03.2026 18:33:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="787" date="1774903680000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.03.2026 20:48:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2701" date="1774898700000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.03.2026 19:25:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1136" date="1774896420000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.03.2026 18:47:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="331" date="1774991520000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="31.03.2026 21:12:00" contact_name="Mama" />
+  <call number="+493044444444" duration="373" date="1774982880000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="31.03.2026 18:48:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="329" date="1775068020000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.04.2026 18:27:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="0" date="1775071620000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.04.2026 19:27:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="382" date="1775069640000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.04.2026 18:54:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="116" date="1775160000000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.04.2026 20:00:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="1306" date="1775244120000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.04.2026 19:22:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="535" date="1775335800000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.04.2026 20:50:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1161" date="1775331720000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.04.2026 19:42:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="229" date="1775331300000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.04.2026 19:35:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2589" date="1775329800000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.04.2026 19:10:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="377" date="1775418180000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.04.2026 19:43:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2601" date="1775419320000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.04.2026 20:02:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1495" date="1775476920000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.04.2026 12:02:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="508" date="1775510580000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.04.2026 21:23:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="364" date="1775586900000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.04.2026 18:35:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1329" date="1775586720000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.04.2026 18:32:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="321" date="1775550060000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.04.2026 08:21:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="1947" date="1775681760000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.04.2026 20:56:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="337" date="1775635920000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.04.2026 08:12:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="647" date="1775738400000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.04.2026 12:40:00" contact_name="Mama" />
+  <call number="+493044444444" duration="0" date="1775725080000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.04.2026 08:58:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1607" date="1775846100000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.04.2026 18:35:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1230" date="1775851320000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.04.2026 20:02:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="255" date="1775808000000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.04.2026 08:00:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1698" date="1775824800000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.04.2026 12:40:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="2620" date="1775895780000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.04.2026 08:23:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="3369" date="1775943300000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.04.2026 21:35:00" contact_name="Lisa Beispiel" />
+  <call number="+4921155555555" duration="0" date="1775897760000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.04.2026 08:56:00" contact_name="(Unknown)" />
+  <call number="+4915111111111" duration="1510" date="1776019560000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.04.2026 18:46:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2153" date="1776026760000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.04.2026 20:46:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1022" date="1776028200000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.04.2026 21:10:00" contact_name="Oma" />
+  <call number="+493044444444" duration="2161" date="1776069540000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.04.2026 08:39:00" contact_name="Oma" />
+  <call number="+493044444444" duration="966" date="1776196560000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.04.2026 19:56:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="387" date="1776280680000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.04.2026 19:18:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="441" date="1776370140000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.04.2026 20:09:00" contact_name="Mama" />
+  <call number="+493044444444" duration="498" date="1776376740000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.04.2026 21:59:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="256" date="1776454140000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.04.2026 19:29:00" contact_name="Ben" />
+  <call number="+493044444444" duration="212" date="1776454620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.04.2026 19:37:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2817" date="1776514320000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.04.2026 12:12:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1013" date="1776545640000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.04.2026 20:54:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1720" date="1776628860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.04.2026 20:01:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="179" date="1776630660000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.04.2026 20:31:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1032" date="1776631920000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.04.2026 20:52:00" contact_name="Oma" />
+  <call number="+4921155555555" duration="0" date="1776624900000" type="5" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.04.2026 18:55:00" contact_name="(Unknown)" />
+  <call number="+4915111111111" duration="276" date="1776675300000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.04.2026 08:55:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="343" date="1776774180000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.04.2026 12:23:00" contact_name="Mama" />
+  <call number="+4921155555555" duration="0" date="1776804300000" type="5" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.04.2026 20:45:00" contact_name="(Unknown)" />
+  <call number="+4915111111111" duration="731" date="1776860400000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.04.2026 12:20:00" contact_name="Mama" />
+  <call number="+493044444444" duration="502" date="1776882180000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.04.2026 18:23:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="0" date="1776949080000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.04.2026 12:58:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="412" date="1776931800000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.04.2026 08:10:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1590" date="1776934740000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.04.2026 08:59:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2984" date="1777065780000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.04.2026 21:23:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="270" date="1777033020000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.04.2026 12:17:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="564" date="1777147020000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.04.2026 19:57:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="370" date="1777206180000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.04.2026 12:23:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2269" date="1777231080000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.04.2026 19:18:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="206" date="1777314420000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.04.2026 18:27:00" contact_name="Ben" />
+  <call number="+493044444444" duration="807" date="1777293180000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.04.2026 12:33:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2666" date="1777399860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.04.2026 18:11:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="715" date="1777498380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.04.2026 21:33:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="0" date="1777499700000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.04.2026 21:55:00" contact_name="Ben" />
+  <call number="+493044444444" duration="991" date="1777489680000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.04.2026 19:08:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1716" date="1777582740000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.04.2026 20:59:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="744" date="1777672500000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.05.2026 21:55:00" contact_name="Mama" />
+  <call number="+493044444444" duration="1256" date="1777665660000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.05.2026 20:01:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="104" date="1777723800000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.05.2026 12:10:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2036" date="1777712340000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.05.2026 08:59:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="721" date="1777711500000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.05.2026 08:45:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1100" date="1777796700000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.05.2026 08:25:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="0" date="1777835400000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.05.2026 19:10:00" contact_name="Oma" />
+  <call number="+493044444444" duration="573" date="1777884540000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.05.2026 08:49:00" contact_name="Oma" />
+  <call number="+493044444444" duration="937" date="1778010840000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.05.2026 19:54:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="561" date="1778096520000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.05.2026 19:42:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="3886" date="1778100120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.05.2026 20:42:00" contact_name="Lisa Beispiel" />
+  <call number="+4921155555555" duration="0" date="1778103540000" type="5" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.05.2026 21:39:00" contact_name="(Unknown)" />
+  <call number="+4921155555555" duration="0" date="1778141760000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.05.2026 08:16:00" contact_name="(Unknown)" />
+  <call number="+4915222222222" duration="1348" date="1778228280000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.05.2026 08:18:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="220" date="1778273820000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.05.2026 20:57:00" contact_name="Ben" />
+  <call number="+493044444444" duration="790" date="1778229120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.05.2026 08:32:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="734" date="1778316420000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.05.2026 08:47:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="278" date="1778361780000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.05.2026 21:23:00" contact_name="Ben" />
+  <call number="+493044444444" duration="604" date="1778349660000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.05.2026 18:01:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1920" date="1778436600000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.05.2026 18:10:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="291" date="1778415480000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.05.2026 12:18:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="898" date="1778488380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.05.2026 08:33:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="534" date="1778533920000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.05.2026 21:12:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="1495" date="1778622300000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.05.2026 21:45:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="119" date="1778618220000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.05.2026 20:37:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1752" date="1778615040000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.05.2026 19:44:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1678" date="1778695200000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.05.2026 18:00:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="298" date="1778698260000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.05.2026 18:51:00" contact_name="Ben" />
+  <call number="+493044444444" duration="758" date="1778696400000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.05.2026 18:20:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="255" date="1778783760000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.05.2026 18:36:00" contact_name="Ben" />
+  <call number="+4917033333333" duration="353" date="1778872920000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.05.2026 19:22:00" contact_name="Ben" />
+  <call number="+493044444444" duration="965" date="1778833980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.05.2026 08:33:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1387" date="1778934360000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.05.2026 12:26:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="2679" date="1778964420000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.05.2026 20:47:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="555" date="1779107580000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.05.2026 12:33:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1993" date="1779105780000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.05.2026 12:03:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="551" date="1779092340000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.05.2026 08:19:00" contact_name="Ben" />
+  <call number="+493044444444" duration="221" date="1779093720000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.05.2026 08:42:00" contact_name="Oma" />
+  <call number="+493044444444" duration="495" date="1779193560000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.05.2026 12:26:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="504" date="1779264600000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.05.2026 08:10:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="628" date="1779366120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.05.2026 12:22:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="0" date="1779392220000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.05.2026 19:37:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="89" date="1779365700000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.05.2026 12:15:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1052" date="1779353820000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.05.2026 08:57:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1413" date="1779485040000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.05.2026 21:24:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="973" date="1779451500000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.05.2026 12:05:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="576" date="1779567780000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.05.2026 20:23:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="5105" date="1779523620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.05.2026 08:07:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="215" date="1779563880000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.05.2026 19:18:00" contact_name="Ben" />
+  <call number="+493044444444" duration="0" date="1779538500000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.05.2026 12:15:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="892" date="1779650940000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.05.2026 19:29:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1157" date="1779653580000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.05.2026 20:13:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="611" date="1779826380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.05.2026 20:13:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1858" date="1779821220000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.05.2026 18:47:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1004" date="1779871440000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.05.2026 08:44:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="240" date="1779915480000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.05.2026 20:58:00" contact_name="Ben" />
+  <call number="+493044444444" duration="774" date="1779905100000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.05.2026 18:05:00" contact_name="Oma" />
+  <call number="+493044444444" duration="2278" date="1779991860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.05.2026 18:11:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1026" date="1780091100000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.05.2026 21:45:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="313" date="1780042620000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.05.2026 08:17:00" contact_name="Ben" />
+  <call number="+493044444444" duration="819" date="1780057620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.05.2026 12:27:00" contact_name="Oma" />
+  <call number="+4921155555555" duration="0" date="1780080000000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.05.2026 18:40:00" contact_name="(Unknown)" />
+  <call number="+4915222222222" duration="6848" date="1780170300000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.05.2026 19:45:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="335" date="1780175880000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.05.2026 21:18:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="1266" date="1780251180000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="31.05.2026 18:13:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="9063" date="1780342080000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.06.2026 19:28:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1006" date="1780303380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.06.2026 08:43:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="588" date="1780401720000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.06.2026 12:02:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1220" date="1780434900000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.06.2026 21:15:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="184" date="1780427100000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.06.2026 19:05:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="1210" date="1780488000000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.06.2026 12:00:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2003" date="1780520940000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.06.2026 21:09:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="196" date="1780490580000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.06.2026 12:43:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="259" date="1780597860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.06.2026 18:31:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="844" date="1780607940000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.06.2026 21:19:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="95" date="1780597080000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.06.2026 18:18:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1912" date="1780577400000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.06.2026 12:50:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2999" date="1780661100000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.06.2026 12:05:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="1119" date="1780695180000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.06.2026 21:33:00" contact_name="Ben" />
+  <call number="+493044444444" duration="844" date="1780663260000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.06.2026 12:41:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="6189" date="1780733160000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.06.2026 08:06:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="309" date="1780834740000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.06.2026 12:19:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="626" date="1780867500000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.06.2026 21:25:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="437" date="1780867380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.06.2026 21:23:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1040" date="1780866180000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.06.2026 21:03:00" contact_name="Oma" />
+  <call number="+493044444444" duration="1348" date="1780941600000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.06.2026 18:00:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1157" date="1781029980000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.06.2026 18:33:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="10265" date="1781040060000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.06.2026 21:21:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="46" date="1781039280000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.06.2026 21:08:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1119" date="1781007240000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.06.2026 12:14:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="308" date="1781123160000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.06.2026 20:26:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2469" date="1781093460000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.06.2026 12:11:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="586" date="1781205240000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.06.2026 19:14:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1241" date="1781296500000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.06.2026 20:35:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="161" date="1781380140000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.06.2026 19:49:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1135" date="1781338980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.06.2026 08:23:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2568" date="1781440560000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.06.2026 12:36:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="374" date="1781463060000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.06.2026 18:51:00" contact_name="Ben" />
+  <call number="+493044444444" duration="413" date="1781472780000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.06.2026 21:33:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="277" date="1781558100000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.06.2026 21:15:00" contact_name="Mama" />
+  <call number="+493044444444" duration="1869" date="1781512260000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.06.2026 08:31:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="626" date="1781646120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.06.2026 21:42:00" contact_name="Mama" />
+  <call number="+493044444444" duration="1176" date="1781633340000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.06.2026 18:09:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="821" date="1781729520000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.06.2026 20:52:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1293" date="1781728380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.06.2026 20:33:00" contact_name="Lisa Beispiel" />
+  <call number="+4921155555555" duration="0" date="1781700720000" type="5" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.06.2026 12:52:00" contact_name="(Unknown)" />
+  <call number="+4915222222222" duration="1146" date="1781810640000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.06.2026 19:24:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="426" date="1781785740000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.06.2026 12:29:00" contact_name="Ben" />
+  <call number="+493044444444" duration="3003" date="1781810220000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.06.2026 19:17:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="915" date="1781902920000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.06.2026 21:02:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="1305" date="1781901600000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.06.2026 20:40:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2791" date="1781872980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.06.2026 12:43:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="757" date="1781988300000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.06.2026 20:45:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="160" date="1781983920000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.06.2026 19:32:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2709" date="1781957580000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.06.2026 12:13:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1190" date="1782045420000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.06.2026 12:37:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="375" date="1782131820000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.06.2026 12:37:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="3052" date="1782163620000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.06.2026 21:27:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="138" date="1782153240000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.06.2026 18:34:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="673" date="1782219420000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.06.2026 12:57:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="342" date="1782302400000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.06.2026 12:00:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="378" date="1782413700000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.06.2026 18:55:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1134" date="1782377700000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.06.2026 08:55:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="3873" date="1782417300000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.06.2026 19:55:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="442" date="1782506700000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.06.2026 20:45:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="1578" date="1782596340000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.06.2026 21:39:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="137" date="1782593100000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.06.2026 20:45:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="141" date="1782673560000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.06.2026 19:06:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="581" date="1782635940000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.06.2026 08:39:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="2442" date="1782678180000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.06.2026 20:23:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="3278" date="1782760380000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.06.2026 19:13:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="0" date="1782720360000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.06.2026 08:06:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="3674" date="1782822960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.06.2026 12:36:00" contact_name="Lisa Beispiel" />
+  <call number="+4921155555555" duration="0" date="1782807360000" type="5" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.06.2026 08:16:00" contact_name="(Unknown)" />
+  <call number="+4915111111111" duration="477" date="1782929580000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.07.2026 18:13:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="77" date="1782939000000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.07.2026 20:50:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="931" date="1783022100000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.07.2026 19:55:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="3451" date="1783022580000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.07.2026 20:03:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="328" date="1783068660000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.07.2026 08:51:00" contact_name="Ben" />
+  <call number="+493044444444" duration="259" date="1783113900000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.07.2026 21:25:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="491" date="1783197480000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.07.2026 20:38:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1650" date="1783188240000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.07.2026 18:04:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="425" date="1783167240000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.07.2026 12:14:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2599" date="1783191180000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.07.2026 18:53:00" contact_name="Oma" />
+  <call number="+493044444444" duration="1221" date="1783252800000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.07.2026 12:00:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="607" date="1783326000000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.07.2026 08:20:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="1363" date="1783449240000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.07.2026 18:34:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="9731" date="1783453860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.07.2026 19:51:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="162" date="1783457160000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.07.2026 20:46:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1858" date="1783457400000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.07.2026 20:50:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2005" date="1783545600000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.07.2026 21:20:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="526" date="1783535820000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.07.2026 18:37:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="5060" date="1783585500000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.07.2026 08:25:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="288" date="1783629720000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.07.2026 20:42:00" contact_name="Ben" />
+  <call number="+4917033333333" duration="390" date="1783685340000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.07.2026 12:09:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1534" date="1783687920000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.07.2026 12:52:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="159" date="1783806900000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.07.2026 21:55:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1037" date="1783796940000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.07.2026 19:09:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="761" date="1783803900000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.07.2026 21:05:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="100" date="1783886940000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.07.2026 20:09:00" contact_name="Ben" />
+  <call number="+4917033333333" duration="118" date="1783973520000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.07.2026 20:12:00" contact_name="Ben" />
+  <call number="+493044444444" duration="726" date="1783973820000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.07.2026 20:17:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1173" date="1784016720000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.07.2026 08:12:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="642" date="1784139960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.07.2026 18:26:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1062" date="1784146080000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.07.2026 20:08:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="255" date="1784102700000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.07.2026 08:05:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="1084" date="1784234160000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.07.2026 20:36:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="765" date="1784190480000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.07.2026 08:28:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1138" date="1784227740000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.07.2026 18:49:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1229" date="1784315100000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.07.2026 19:05:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="1610" date="1784313000000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.07.2026 18:30:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1500" date="1784317920000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.07.2026 19:52:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="750" date="1784405820000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.07.2026 20:17:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="881" date="1784403120000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.07.2026 19:32:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="309" date="1784492160000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.07.2026 20:16:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="1117" date="1784571120000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.07.2026 18:12:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1533" date="1784535960000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.07.2026 08:26:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="614" date="1784579940000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.07.2026 20:39:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="621" date="1784668020000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.07.2026 21:07:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="451" date="1784723640000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.07.2026 12:34:00" contact_name="Ben" />
+  <call number="+493044444444" duration="888" date="1784707920000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.07.2026 08:12:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="0" date="1784797140000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.07.2026 08:59:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="588" date="1784926260000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.07.2026 20:51:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="187" date="1784894940000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.07.2026 12:09:00" contact_name="Ben" />
+  <call number="+493044444444" duration="783" date="1784928840000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.07.2026 21:34:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="321" date="1785006420000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.07.2026 19:07:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1142" date="1785015180000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.07.2026 21:33:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="3557" date="1784967120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.07.2026 08:12:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1270" date="1785069000000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.07.2026 12:30:00" contact_name="Mama" />
+  <call number="+493044444444" duration="369" date="1785090120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.07.2026 18:22:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="0" date="1785141960000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.07.2026 08:46:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="0" date="1785225720000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.07.2026 08:02:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="153" date="1785271980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.07.2026 20:53:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1167" date="1785242520000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.07.2026 12:42:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="708" date="1785352620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.07.2026 19:17:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="196" date="1785355320000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.07.2026 20:02:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1267" date="1785326880000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.07.2026 12:08:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="139" date="1785400260000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.07.2026 08:31:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1317" date="1785413340000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.07.2026 12:09:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="308" date="1785444960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.07.2026 20:56:00" contact_name="Ben" />
+  <call number="+493044444444" duration="553" date="1785444300000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.07.2026 20:45:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1079" date="1785532260000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="31.07.2026 21:11:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="124" date="1785527400000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="31.07.2026 19:50:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="339" date="1785610140000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.08.2026 18:49:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1655" date="1785571200000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.08.2026 08:00:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="435" date="1785704580000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.08.2026 21:03:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="499" date="1785880200000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.08.2026 21:50:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="276" date="1785955680000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.08.2026 18:48:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2545" date="1785958560000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.08.2026 19:36:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="149" date="1786004040000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.08.2026 08:14:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="421" date="1786131480000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.08.2026 19:38:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="542" date="1786127640000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.08.2026 18:34:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="2642" date="1786090620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.08.2026 08:17:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1178" date="1786192980000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.08.2026 12:43:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="638" date="1786191780000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.08.2026 12:23:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="867" date="1786308600000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.08.2026 20:50:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="394" date="1786277160000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.08.2026 12:06:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1511" date="1786264500000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.08.2026 08:35:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="362" date="1786388640000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.08.2026 19:04:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2423" date="1786398000000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.08.2026 21:40:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="932" date="1786396020000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.08.2026 21:07:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="85" date="1786473000000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.08.2026 18:30:00" contact_name="Ben" />
+  <call number="+4921155555555" duration="0" date="1786475460000" type="5" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.08.2026 19:11:00" contact_name="(Unknown)" />
+  <call number="+4915222222222" duration="5210" date="1786564860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.08.2026 20:01:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="92" date="1786569780000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.08.2026 21:23:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="114" date="1786623120000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.08.2026 12:12:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1133" date="1786647480000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.08.2026 18:58:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="374" date="1786734720000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.08.2026 19:12:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2257" date="1786731840000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.08.2026 18:24:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="0" date="1786711740000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.08.2026 12:49:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2442" date="1786739400000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.08.2026 20:30:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="236" date="1786831080000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.08.2026 21:58:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2034" date="1786827120000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.08.2026 20:52:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="331" date="1786912980000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.08.2026 20:43:00" contact_name="Mama" />
+  <call number="+493044444444" duration="2365" date="1786908300000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.08.2026 19:25:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="583" date="1786970700000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.08.2026 12:45:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="194" date="1786992180000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.08.2026 18:43:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="2711" date="1787085960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.08.2026 20:46:00" contact_name="Lisa Beispiel" />
+  <call number="+4915222222222" duration="1257" date="1787262960000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.08.2026 21:56:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="951" date="1787314740000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.08.2026 12:19:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="287" date="1787335980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.08.2026 18:13:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1351" date="1787300880000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.08.2026 08:28:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="566" date="1787426040000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.08.2026 19:14:00" contact_name="Mama" />
+  <call number="+493044444444" duration="768" date="1787430840000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.08.2026 20:34:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="389" date="1787474220000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.08.2026 08:37:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="232" date="1787510040000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.08.2026 18:34:00" contact_name="Ben" />
+  <call number="+493044444444" duration="948" date="1787522160000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.08.2026 21:56:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="492" date="1787573040000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.08.2026 12:04:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="317" date="1787595120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.08.2026 18:12:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1483" date="1787561580000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.08.2026 08:53:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="96" date="1787692800000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.08.2026 21:20:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="204" date="1787646060000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.08.2026 08:21:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1214" date="1787646780000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.08.2026 08:33:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1185" date="1787748300000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.08.2026 12:45:00" contact_name="Mama" />
+  <call number="+493044444444" duration="1247" date="1787771280000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.08.2026 19:08:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="784" date="1787818380000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.08.2026 08:13:00" contact_name="Lisa Beispiel" />
+  <call number="+4915222222222" duration="524" date="1787919180000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.08.2026 12:13:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="318" date="1787920080000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.08.2026 12:28:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="509" date="1788039960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.08.2026 21:46:00" contact_name="Mama" />
+  <call number="+493044444444" duration="1153" date="1788039000000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.08.2026 21:30:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="912" date="1788094260000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.08.2026 12:51:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="193" date="1788166680000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="31.08.2026 08:58:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="0" date="1788251400000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.09.2026 08:30:00" contact_name="Mama" />
+  <call number="+493044444444" duration="778" date="1788293400000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.09.2026 20:10:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1172" date="1788336240000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.09.2026 08:04:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="509" date="1788467940000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.09.2026 20:39:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="0" date="1788462420000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.09.2026 19:07:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="273" date="1788526440000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.09.2026 12:54:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1927" date="1788545340000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.09.2026 18:09:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="616" date="1788509040000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.09.2026 08:04:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1344" date="1788550140000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.09.2026 19:29:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="3869" date="1788598380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.09.2026 08:53:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="622" date="1788637860000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.09.2026 19:51:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="225" date="1788717660000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.09.2026 18:01:00" contact_name="Mama" />
+  <call number="+493044444444" duration="489" date="1788782400000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.09.2026 12:00:00" contact_name="Oma" />
+  <call number="+493044444444" duration="849" date="1788892020000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.09.2026 18:27:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="1311" date="1788984180000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.09.2026 20:03:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="0" date="1789066080000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.09.2026 18:48:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1324" date="1789074420000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.09.2026 21:07:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="1839" date="1789149660000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.09.2026 18:01:00" contact_name="Mama" />
+  <call number="+4915111111111" duration="565" date="1789202640000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.09.2026 08:44:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1858" date="1789243620000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.09.2026 20:07:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="843" date="1789200960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.09.2026 08:16:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="943" date="1789327260000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.09.2026 19:21:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="708" date="1789303860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.09.2026 12:51:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="397" date="1789373400000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.09.2026 08:10:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="0" date="1789412760000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.09.2026 19:06:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="113" date="1789374960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.09.2026 08:36:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1636" date="1789390740000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.09.2026 12:59:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="0" date="1789495800000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.09.2026 18:10:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2937" date="1789474680000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.09.2026 12:18:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="950" date="1789459380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.09.2026 08:03:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="615" date="1789585620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.09.2026 19:07:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1528" date="1789587000000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.09.2026 19:30:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="149" date="1789582980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.09.2026 18:23:00" contact_name="Ben" />
+  <call number="+493044444444" duration="499" date="1789589640000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.09.2026 20:14:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1152" date="1789633620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.09.2026 08:27:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="3086" date="1789633800000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.09.2026 08:30:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="189" date="1789760400000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.09.2026 19:40:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2452" date="1789721100000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.09.2026 08:45:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="126" date="1789760580000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.09.2026 19:43:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="1884" date="1789843620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.09.2026 18:47:00" contact_name="Mama" />
+  <call number="+493044444444" duration="2160" date="1789847820000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.09.2026 19:57:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="896" date="1789929420000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.09.2026 18:37:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="312" date="1789893000000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.09.2026 08:30:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="1221" date="1790016600000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.09.2026 18:50:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="0" date="1790015160000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.09.2026 18:26:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="0" date="1789992900000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="21.09.2026 12:15:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="378" date="1790109300000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.09.2026 20:35:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="100" date="1790080380000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.09.2026 12:33:00" contact_name="Ben" />
+  <call number="+493044444444" duration="602" date="1790104200000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.09.2026 19:10:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="228" date="1790198220000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.09.2026 21:17:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1359" date="1790252760000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.09.2026 12:26:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="389" date="1790365320000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.09.2026 19:42:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="87" date="1790369820000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.09.2026 20:57:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="0" date="1790453760000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.09.2026 20:16:00" contact_name="Mama" />
+  <call number="+493044444444" duration="0" date="1790457600000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.09.2026 21:20:00" contact_name="Oma" />
+  <call number="+493044444444" duration="1306" date="1790535000000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.09.2026 18:50:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1662" date="1790630580000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.09.2026 21:23:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="752" date="1790712480000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.09.2026 20:08:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="777" date="1790706960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.09.2026 18:36:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="308" date="1790711040000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.09.2026 19:44:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1294" date="1790718540000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.09.2026 21:49:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="631" date="1790793660000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.09.2026 18:41:00" contact_name="Ben" />
+  <call number="+4915222222222" duration="2438" date="1790843880000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.10.2026 08:38:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="154" date="1790844780000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.10.2026 08:53:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="286" date="1790928300000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.10.2026 08:05:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="176" date="1790970420000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.10.2026 19:47:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1960" date="1790943360000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.10.2026 12:16:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="774" date="1791054540000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.10.2026 19:09:00" contact_name="Ben" />
+  <call number="+493044444444" duration="737" date="1791031980000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.10.2026 12:53:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="857" date="1791144540000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.10.2026 20:09:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="223" date="1791235800000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.10.2026 21:30:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1015" date="1791235740000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.10.2026 21:29:00" contact_name="Lisa Beispiel" />
+  <call number="+4921155555555" duration="0" date="1791234060000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.10.2026 21:01:00" contact_name="(Unknown)" />
+  <call number="+4915222222222" duration="1068" date="1791323040000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.10.2026 21:44:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="1164" date="1791360840000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.10.2026 08:14:00" contact_name="Mama" />
+  <call number="+493044444444" duration="1942" date="1791405960000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.10.2026 20:46:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="663" date="1791461340000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.10.2026 12:09:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="6906" date="1791482820000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.10.2026 18:07:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="398" date="1791485340000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.10.2026 18:49:00" contact_name="Ben" />
+  <call number="+493044444444" duration="796" date="1791447360000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.10.2026 08:16:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="800" date="1791580980000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.10.2026 21:23:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1508" date="1791572700000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.10.2026 19:05:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="221" date="1791536040000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.10.2026 08:54:00" contact_name="Ben" />
+  <call number="+493044444444" duration="0" date="1791535500000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.10.2026 08:45:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="709" date="1791621840000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.10.2026 08:44:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="961" date="1791635040000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.10.2026 12:24:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="1409" date="1791744420000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.10.2026 18:47:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="636" date="1791744480000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.10.2026 18:48:00" contact_name="Ben" />
+  <call number="+493044444444" duration="0" date="1791723480000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.10.2026 12:58:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="416" date="1791806460000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.10.2026 12:01:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="262" date="1791808920000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.10.2026 12:42:00" contact_name="Ben" />
+  <call number="+4917033333333" duration="128" date="1791917520000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.10.2026 18:52:00" contact_name="Ben" />
+  <call number="+493044444444" duration="0" date="1791914820000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.10.2026 18:07:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="709" date="1792098600000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.10.2026 21:10:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="522" date="1792087680000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.10.2026 18:08:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2133" date="1792068840000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.10.2026 12:54:00" contact_name="Oma" />
+  <call number="+493044444444" duration="1846" date="1792180200000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.10.2026 19:50:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="774" date="1792227420000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.10.2026 08:57:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="902" date="1792264740000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.10.2026 19:19:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="150" date="1792262760000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="17.10.2026 18:46:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="487" date="1792351560000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.10.2026 19:26:00" contact_name="Ben" />
+  <call number="+493044444444" duration="4245" date="1792354980000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="18.10.2026 20:23:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="316" date="1792441620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.10.2026 20:27:00" contact_name="Mama" />
+  <call number="+493044444444" duration="1054" date="1792445880000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="19.10.2026 21:38:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="5124" date="1792520460000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.10.2026 18:21:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="1717" date="1792499880000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="20.10.2026 12:38:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="5132" date="1792659420000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="22.10.2026 08:57:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="150" date="1792788240000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="23.10.2026 20:44:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="1520" date="1792831860000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.10.2026 08:51:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="629" date="1792865640000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.10.2026 18:14:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="2893" date="1792874760000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="24.10.2026 20:46:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="709" date="1792916880000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.10.2026 08:28:00" contact_name="Ben" />
+  <call number="+493044444444" duration="569" date="1792952940000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="25.10.2026 18:29:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="142" date="1793042520000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.10.2026 19:22:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1208" date="1793018220000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="26.10.2026 12:37:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="563" date="1793133060000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.10.2026 20:31:00" contact_name="Mama" />
+  <call number="+493044444444" duration="1831" date="1793126640000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="27.10.2026 18:44:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="1125" date="1793219700000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.10.2026 20:35:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1069" date="1793223900000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="28.10.2026 21:45:00" contact_name="Oma" />
+  <call number="+493044444444" duration="1677" date="1793299380000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="29.10.2026 18:43:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="103" date="1793362680000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.10.2026 12:18:00" contact_name="Ben" />
+  <call number="+493044444444" duration="2489" date="1793387820000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="30.10.2026 19:17:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="442" date="1793470560000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="31.10.2026 18:16:00" contact_name="Ben" />
+  <call number="+493044444444" duration="180" date="1793472660000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="31.10.2026 18:51:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="830" date="1793557080000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.11.2026 18:18:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="4573" date="1793521620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="01.11.2026 08:27:00" contact_name="Lisa Beispiel" />
+  <call number="+4915222222222" duration="0" date="1793622420000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.11.2026 12:27:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="409" date="1793654640000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.11.2026 21:24:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1430" date="1793621940000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="02.11.2026 12:19:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="474" date="1793737320000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.11.2026 20:22:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2267" date="1793709000000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.11.2026 12:30:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="324" date="1793710200000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="03.11.2026 12:50:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="330" date="1793820900000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.11.2026 19:35:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="746" date="1793820720000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.11.2026 19:32:00" contact_name="Ben" />
+  <call number="+493044444444" duration="6534" date="1793796240000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="04.11.2026 12:44:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="352" date="1793903160000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.11.2026 18:26:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1179" date="1793907420000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.11.2026 19:37:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="133" date="1793883000000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="05.11.2026 12:50:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="510" date="1793998440000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.11.2026 20:54:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1452" date="1793994480000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.11.2026 19:48:00" contact_name="Lisa Beispiel" />
+  <call number="+4921155555555" duration="0" date="1793998140000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="06.11.2026 20:49:00" contact_name="(Unknown)" />
+  <call number="+4915111111111" duration="1200" date="1794077760000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.11.2026 18:56:00" contact_name="Mama" />
+  <call number="+4917033333333" duration="0" date="1794086880000" type="3" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.11.2026 21:28:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1551" date="1794086340000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="07.11.2026 21:19:00" contact_name="Oma" />
+  <call number="+493044444444" duration="816" date="1794170640000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="08.11.2026 20:44:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2109" date="1794211320000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="09.11.2026 08:02:00" contact_name="Lisa Beispiel" />
+  <call number="+4915111111111" duration="106" date="1794347640000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.11.2026 21:54:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="591" date="1794337260000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.11.2026 19:01:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="137" date="1794344700000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="10.11.2026 21:05:00" contact_name="Ben" />
+  <call number="+4915111111111" duration="397" date="1794400200000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.11.2026 12:30:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="2351" date="1794428340000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.11.2026 20:19:00" contact_name="Lisa Beispiel" />
+  <call number="+493044444444" duration="2824" date="1794385560000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="11.11.2026 08:26:00" contact_name="Oma" />
+  <call number="+4915111111111" duration="886" date="1794514320000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.11.2026 20:12:00" contact_name="Mama" />
+  <call number="+4915222222222" duration="1565" date="1794488280000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.11.2026 12:58:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="516" date="1794506760000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.11.2026 18:06:00" contact_name="Ben" />
+  <call number="+493044444444" duration="1197" date="1794471780000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="12.11.2026 08:23:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="894" date="1794558000000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="13.11.2026 08:20:00" contact_name="Lisa Beispiel" />
+  <call number="+4915222222222" duration="6282" date="1794690720000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.11.2026 21:12:00" contact_name="Lisa Beispiel" />
+  <call number="+4917033333333" duration="117" date="1794687120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.11.2026 20:12:00" contact_name="Ben" />
+  <call number="+493044444444" duration="902" date="1794660120000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="14.11.2026 12:42:00" contact_name="Oma" />
+  <call number="+4917033333333" duration="260" date="1794769500000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.11.2026 19:05:00" contact_name="Ben" />
+  <call number="+493044444444" duration="488" date="1794778620000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="15.11.2026 21:37:00" contact_name="Oma" />
+  <call number="+4915222222222" duration="2491" date="1794833940000" type="2" presentation="1" subscription_id="1" post_dial_digits="" readable_date="16.11.2026 12:59:00" contact_name="Lisa Beispiel" />
+</calls>
