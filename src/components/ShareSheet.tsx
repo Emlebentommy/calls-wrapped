@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { SlideDef } from '../lib/slides'
 import type { WrappedStats } from '../lib/stats'
 import { canvasToBlob, cardFileName, renderCard, shareText, type CardFormat } from '../lib/share/cards'
-import { canCopyImage, canShareFiles, copyImage, downloadBlob, isMobileDevice, shareFiles } from '../lib/share/share'
+import { canCopyImage, canShareFiles, copyImage, hasHostDownloads, isMobileDevice, saveFile, shareFiles, type ShareOutcome } from '../lib/share/share'
 import { BRANDS, CloseIcon, CopyIcon, DownloadIcon, ShareIcon, type BrandId } from './icons'
 
 interface Props {
@@ -61,17 +61,22 @@ export function ShareSheet({ stats, slide, anonymize, onAnonymize, onClose, toas
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
+  const report = (res: ShareOutcome) => {
+    if (res === 'downloaded') toast('Bild gespeichert.')
+    else if (res === 'failed') toast('Speichern hat hier nicht geklappt – halte das Bild gedrückt, um es zu sichern.')
+  }
+
   const share = async (brand?: BrandId) => {
     if (!file) return
     setBusy(true)
     try {
       if (nativeShare) {
         if (brand) toast(`Wähle im nächsten Schritt ${BRANDS[brand].label} aus.`)
-        const res = await shareFiles([file], text)
-        if (res === 'downloaded') toast('Bild gespeichert.')
+        report(await shareFiles([file], text))
         return
       }
-      downloadBlob(file, file.name)
+      const res = await saveFile(file, file.name)
+      if (res !== 'downloaded') return report(res)
       const intent = brand ? INTENTS[brand] : undefined
       if (intent) {
         window.open(intent(text, appUrl()), '_blank', 'noopener')
@@ -151,7 +156,7 @@ export function ShareSheet({ stats, slide, anonymize, onAnonymize, onClose, toas
             <ShareIcon width={20} /> {nativeShare ? 'Teilen …' : 'Bild speichern'}
           </button>
           {nativeShare ? (
-            <button className="btn btn-ghost" onClick={() => file && downloadBlob(file, file.name)} disabled={!file}>
+            <button className="btn btn-ghost" onClick={() => file && void saveFile(file, file.name).then(report)} disabled={!file}>
               <DownloadIcon width={20} /> Speichern
             </button>
           ) : (
@@ -177,6 +182,9 @@ export function ShareSheet({ stats, slide, anonymize, onAnonymize, onClose, toas
             )
           })}
         </div>
+        {__SINGLE_FILE__ && !hasHostDownloads() && (
+          <p className="share-hint">Klappt Speichern hier nicht? Halte das Bild gedrückt (bzw. Rechtsklick) und wähle „Bild sichern“.</p>
+        )}
         <p className="share-hint">
           {nativeShare
             ? 'Tippe auf eine App oder „Teilen …“ – dein Handy öffnet das Teilen-Menü mit der fertigen Grafik.'

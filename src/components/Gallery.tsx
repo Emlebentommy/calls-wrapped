@@ -50,8 +50,14 @@ export function Gallery({ stats, slides, anonymize, onPick, onClose, toast }: Pr
 
   const ready = files.every(Boolean)
   const shareAll = async () => {
-    const res = await shareFiles(files.filter((f): f is File => !!f), `Mein Calls Wrapped ${stats.year ?? ''} 📞 #CallsWrapped`)
-    if (res === 'downloaded') toast(`${files.length} Bilder gespeichert.`)
+    const res = await shareFiles(
+      files.filter((f): f is File => !!f),
+      `Mein Calls Wrapped ${stats.year ?? ''} 📞 #CallsWrapped`,
+      'Mein Calls Wrapped',
+      `calls-wrapped-${stats.year ?? 'alle'}.zip`,
+    )
+    if (res === 'downloaded') toast(`ZIP mit ${files.length} Karten gespeichert.`)
+    else if (res === 'failed') toast('Speichern hat hier nicht geklappt.')
   }
 
   return (
