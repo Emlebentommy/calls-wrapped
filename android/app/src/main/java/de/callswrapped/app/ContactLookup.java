@@ -73,22 +73,59 @@ public final class ContactLookup {
         return out;
     }
 
-    /** Profilbild quadratisch zuschneiden, verkleinern und als JPEG-Data-URL zurückgeben. */
+    /**
+     * Profilbild quadratisch zuschneiden, verkleinern und als JPEG-Data-URL zurückgeben.
+     * Große Fotos werden schon beim Dekodieren verkleinert; ein kaputtes oder zu großes
+     * Bild führt nur dazu, dass dieser Kontakt Initialen statt Foto bekommt.
+     */
     static String encodePhoto(ContentResolver resolver, Uri uri, int px) {
-        try (InputStream in = resolver.openInputStream(uri)) {
-            if (in == null) return null;
-            Bitmap bmp = BitmapFactory.decodeStream(in);
+        Bitmap bmp = null;
+        Bitmap square = null;
+        Bitmap scaled = null;
+        try {
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            try (InputStream in = resolver.openInputStream(uri)) {
+                if (in == null) return null;
+                BitmapFactory.decodeStream(in, null, bounds);
+            }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inSampleSize = sampleSize(Math.min(bounds.outWidth, bounds.outHeight), px);
+            try (InputStream in = resolver.openInputStream(uri)) {
+                if (in == null) return null;
+                bmp = BitmapFactory.decodeStream(in, null, opts);
+            }
             if (bmp == null) return null;
             int w = bmp.getWidth();
             int h = bmp.getHeight();
             int side = Math.min(w, h);
-            Bitmap square = Bitmap.createBitmap(bmp, (w - side) / 2, (h - side) / 2, side, side);
-            Bitmap scaled = side > px ? Bitmap.createScaledBitmap(square, px, px, true) : square;
+            square = Bitmap.createBitmap(bmp, (w - side) / 2, (h - side) / 2, side, side);
+            scaled = side > px ? Bitmap.createScaledBitmap(square, px, px, true) : square;
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             scaled.compress(Bitmap.CompressFormat.JPEG, 82, bos);
             return "data:image/jpeg;base64," + Base64.encodeToString(bos.toByteArray(), Base64.NO_WRAP);
-        } catch (Exception e) {
+        } catch (Exception | OutOfMemoryError e) {
             return null;
+        } finally {
+            recycle(scaled, square, bmp);
+        }
+    }
+
+    /** Größte Zweierpotenz, bei der die kürzere Seite noch mindestens {@code px} groß bleibt. */
+    static int sampleSize(int side, int px) {
+        int s = 1;
+        while (side / (s * 2) >= px) s *= 2;
+        return s;
+    }
+
+    private static void recycle(Bitmap... bitmaps) {
+        for (int i = 0; i < bitmaps.length; i++) {
+            Bitmap b = bitmaps[i];
+            if (b == null || b.isRecycled()) continue;
+            boolean seen = false;
+            for (int j = 0; j < i; j++) seen |= bitmaps[j] == b;
+            if (!seen) b.recycle();
         }
     }
 }

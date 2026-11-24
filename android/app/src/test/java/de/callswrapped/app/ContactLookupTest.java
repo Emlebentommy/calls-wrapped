@@ -87,12 +87,14 @@ public class ContactLookupTest {
         FakeContactsProvider.QUERIED.clear();
         Robolectric.setupContentProvider(FakeContactsProvider.class, ContactsContract.AUTHORITY);
         resolver = RuntimeEnvironment.getApplication().getContentResolver();
-        Bitmap bmp = Bitmap.createBitmap(600, 400, Bitmap.Config.ARGB_8888);
+        // Großes Querformat-Foto: wird beim Dekodieren verkleinert und quadratisch zugeschnitten
+        Bitmap bmp = Bitmap.createBitmap(1800, 1200, Bitmap.Config.ARGB_8888);
         bmp.eraseColor(Color.MAGENTA);
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         bmp.compress(Bitmap.CompressFormat.PNG, 100, bos);
+        byte[] png = bos.toByteArray();
         ShadowContentResolver shadow = Shadows.shadowOf(resolver);
-        shadow.registerInputStream(Uri.parse(PHOTO), new ByteArrayInputStream(bos.toByteArray()));
+        shadow.registerInputStreamSupplier(Uri.parse(PHOTO), () -> new ByteArrayInputStream(png));
     }
 
     @Test
@@ -116,5 +118,14 @@ public class ContactLookupTest {
         JSONObject lisa = res.getJSONObject(1);
         assertEquals("Lisa", lisa.getString("name"));
         assertFalse(lisa.has("photo"));
+    }
+
+    @Test
+    public void downsamplesLargePhotosBeforeDecoding() {
+        assertEquals(1, ContactLookup.sampleSize(256, 256));
+        assertEquals(1, ContactLookup.sampleSize(511, 256));
+        assertEquals(2, ContactLookup.sampleSize(512, 256));
+        assertEquals(4, ContactLookup.sampleSize(1200, 256));
+        assertEquals(1, ContactLookup.sampleSize(96, 256));
     }
 }
