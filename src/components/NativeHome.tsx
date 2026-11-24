@@ -1,5 +1,5 @@
 import type { PermissionState } from '@capacitor/core'
-import { CheckIcon, LockIcon, PhoneIcon, PlayIcon, SettingsIcon } from './icons'
+import { CheckIcon, LockIcon, PhoneIcon, SettingsIcon } from './icons'
 import { Reveal } from './motion'
 
 interface Props {
@@ -9,7 +9,6 @@ interface Props {
   error: string | null
   onGrant: () => void
   onOpenSettings: () => void
-  onDemo: () => void
   onPrivacy: () => void
   onImprint: () => void
 }
@@ -17,9 +16,9 @@ interface Props {
 /**
  * Startseite der Android-App: erklärt vor der Systemabfrage, welche Daten gelesen
  * werden (wie von Google Play für sensible Berechtigungen verlangt), und holt die
- * Freigabe für den Anrufverlauf ein.
+ * Freigabe für den Anrufverlauf (und optional die Kontakte) ein.
  */
-export function NativeHome({ year, permission, busy, error, onGrant, onOpenSettings, onDemo, onPrivacy, onImprint }: Props) {
+export function NativeHome({ year, permission, busy, error, onGrant, onOpenSettings, onPrivacy, onImprint }: Props) {
   const blocked = permission === 'denied'
   return (
     <div className="page native-home">
@@ -55,7 +54,7 @@ export function NativeHome({ year, permission, busy, error, onGrant, onOpenSetti
 
         <Reveal delay={0.4} className="card consent">
           <h2>Bevor es losgeht</h2>
-          <p>Für dein Wrapped braucht die App einmalig Zugriff auf deinen Anrufverlauf. Gelesen wird nur:</p>
+          <p>Für dein Wrapped braucht die App einmalig Zugriff auf deinen Anrufverlauf – und, wenn du magst, auf deine Kontakte. Gelesen wird nur:</p>
           <ul>
             <li>
               <CheckIcon />
@@ -70,6 +69,12 @@ export function NativeHome({ year, permission, busy, error, onGrant, onOpenSetti
             <li>
               <CheckIcon />
               <span>Nummer und den gespeicherten Kontaktnamen</span>
+            </li>
+            <li>
+              <CheckIcon />
+              <span>
+                Aus den Kontakten: Name und Profilbild – nur für Nummern aus deinem Anrufverlauf <small>(optional)</small>
+              </span>
             </li>
           </ul>
           <p className="consent-privacy">
@@ -97,9 +102,6 @@ export function NativeHome({ year, permission, busy, error, onGrant, onOpenSetti
               {error}
             </div>
           )}
-          <button className="btn btn-ghost btn-block" onClick={onDemo} style={{ marginTop: 10 }}>
-            <PlayIcon width={18} /> Erst mal die Demo ansehen
-          </button>
         </Reveal>
 
         <footer className="native-footer">

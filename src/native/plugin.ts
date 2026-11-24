@@ -13,9 +13,24 @@ export interface NativeCall {
   presentation?: number
 }
 
+/** Ein gespeicherter Kontakt zu einer Nummer aus dem Anrufverlauf. */
+export interface NativeContact {
+  number: string
+  contactId: number
+  name?: string
+  /** Profilbild als data:-URL (quadratisch, 256 px) */
+  photo?: string
+}
+
+export interface CallsWrappedPermissions {
+  callLog: PermissionState
+  contacts: PermissionState
+}
+
 export interface CallsWrappedPlugin {
-  checkPermissions(): Promise<{ callLog: PermissionState }>
-  requestPermissions(options?: { permissions: 'callLog'[] }): Promise<{ callLog: PermissionState }>
+  checkPermissions(): Promise<CallsWrappedPermissions>
+  requestPermissions(options?: { permissions: ('callLog' | 'contacts')[] }): Promise<CallsWrappedPermissions>
+  getContacts(options: { numbers: string[] }): Promise<{ contacts: NativeContact[] }>
   countCalls(options: { from: number; to: number }): Promise<{ count: number }>
   getCalls(options: { from: number; to: number }): Promise<{ calls: NativeCall[] }>
   openSettings(): Promise<void>
@@ -30,6 +45,10 @@ export interface CallsWrappedPlugin {
  * Natives Plugin der Android-App. Im Browser (Entwicklung, Tests) springt eine
  * Simulation mit erfundenen Anrufen ein.
  */
+// Nur eine Instanz der Browser-Simulation – Capacitor lädt sie sonst bei
+// gleichzeitigen ersten Aufrufen mehrfach.
+let webImpl: Promise<CallsWrappedPlugin> | undefined
+
 export const CallsWrapped = registerPlugin<CallsWrappedPlugin>('CallsWrapped', {
-  web: () => import('./web').then((m) => new m.CallsWrappedWeb()),
+  web: () => (webImpl ??= import('./web').then((m) => new m.CallsWrappedWeb())),
 })

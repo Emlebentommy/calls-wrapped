@@ -6,13 +6,30 @@ export function avatarGradient(seed: string): string {
   return `linear-gradient(135deg, hsl(${hue} 95% 62%), hsl(${(hue + 50) % 360} 90% 52%))`
 }
 
-export function Avatar({ name, seed, size = 40, label }: { name: string; seed: string; size?: number | string; label?: string }) {
+export function Avatar({
+  name,
+  seed,
+  size = 40,
+  label,
+  photo,
+}: {
+  name: string
+  seed: string
+  size?: number | string
+  label?: string
+  /** Profilbild aus den Kontakten (data:-URL) – ersetzt die Initialen */
+  photo?: string
+}) {
+  const sizeVar = typeof size === 'number' ? `${size}px` : size
+  if (photo) {
+    return (
+      <span className="avatar has-photo" aria-hidden style={{ ['--size' as string]: sizeVar, background: avatarGradient(seed) }}>
+        <img src={photo} alt="" draggable={false} />
+      </span>
+    )
+  }
   return (
-    <span
-      className="avatar"
-      aria-hidden
-      style={{ ['--size' as string]: typeof size === 'number' ? `${size}px` : size, background: avatarGradient(seed) }}
-    >
+    <span className="avatar" aria-hidden style={{ ['--size' as string]: sizeVar, background: avatarGradient(seed) }}>
       {label ?? initials(name)}
     </span>
   )

@@ -1911,3 +1911,59 @@ details.more[open] > summary::before {
   height: 20px;
   border-width: 3px;
 }
+
+.avatar.has-photo {
+  overflow: hidden;
+  padding: 0;
+}
+.avatar.has-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* App: „Nur eingespeicherte Kontakte“ */
+.saved-only {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+}
+.saved-only-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+}
+.saved-only-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.saved-only-text b {
+  font-size: 17px;
+}
+.saved-only-text small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.saved-only .switch {
+  flex: none;
+  padding: 0;
+}
+.saved-only-contacts {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.saved-only-contacts p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.consent li small {
+  color: var(--muted);
+}

@@ -13,9 +13,11 @@ export interface Prefs {
   renames: Record<string, string>
   hidden: string[]
   anonymize: boolean
+  /** App: nur Anrufe mit eingespeicherten Kontakten auswerten */
+  onlySaved: boolean
 }
 
-export const defaultPrefs = (): Prefs => ({ renames: {}, hidden: [], anonymize: false })
+export const defaultPrefs = (): Prefs => ({ renames: {}, hidden: [], anonymize: false, onlySaved: true })
 
 interface StoredDataset {
   version: 1

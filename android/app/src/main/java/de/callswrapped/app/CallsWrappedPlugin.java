@@ -32,15 +32,19 @@ import org.json.JSONArray;
 
 /**
  * Native Brücke für Calls Wrapped:
- *  - Berechtigung „Anrufliste lesen“ (checkPermissions / requestPermissions sind eingebaut)
+ *  - Berechtigungen „Anrufliste“ und „Kontakte“ (checkPermissions / requestPermissions sind eingebaut)
  *  - Anrufe eines Zeitraums lesen bzw. zählen
+ *  - Nummern mit gespeicherten Kontakten abgleichen (Name, Profilbild)
  *  - Grafiken teilen (Teilen-Menü oder direkt an eine bestimmte App) und in der Galerie speichern
  *
  * Die App selbst sendet keine Daten: Gelesenes geht nur an die Oberfläche der App.
  */
 @CapacitorPlugin(
     name = "CallsWrapped",
-    permissions = { @Permission(alias = "callLog", strings = { Manifest.permission.READ_CALL_LOG }) }
+    permissions = {
+        @Permission(alias = "callLog", strings = { Manifest.permission.READ_CALL_LOG }),
+        @Permission(alias = "contacts", strings = { Manifest.permission.READ_CONTACTS }),
+    }
 )
 public class CallsWrappedPlugin extends Plugin {
 
@@ -112,6 +116,33 @@ public class CallsWrappedPlugin extends Plugin {
                 call.reject("Kein Zugriff auf den Anrufverlauf.", "NOT_GRANTED", e);
             } catch (Exception e) {
                 call.reject("Der Anrufverlauf konnte nicht gelesen werden.", "READ_FAILED", e);
+            }
+        });
+    }
+
+    /** Gleicht Nummern mit den Kontakten ab: eingespeichert? Name? Profilbild? */
+    @PluginMethod
+    public void getContacts(PluginCall call) {
+        if (getPermissionState("contacts") != PermissionState.GRANTED) {
+            call.reject("Kein Zugriff auf die Kontakte.", "NOT_GRANTED");
+            return;
+        }
+        JSArray numbers = call.getArray("numbers");
+        if (numbers == null) {
+            call.reject("Keine Nummern übergeben.", "BAD_REQUEST");
+            return;
+        }
+        ContentResolver resolver = getContext().getContentResolver();
+        getBridge().execute(() -> {
+            try {
+                JSONArray contacts = ContactLookup.lookup(resolver, numbers.toList(), 256);
+                JSObject ret = new JSObject();
+                ret.put("contacts", contacts);
+                call.resolve(ret);
+            } catch (SecurityException e) {
+                call.reject("Kein Zugriff auf die Kontakte.", "NOT_GRANTED", e);
+            } catch (Exception e) {
+                call.reject("Die Kontakte konnten nicht gelesen werden.", "READ_FAILED", e);
             }
         });
     }

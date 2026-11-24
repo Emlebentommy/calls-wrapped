@@ -7,14 +7,13 @@ import { NativeHome } from './components/NativeHome'
 import { Setup } from './components/Setup'
 import { ShareSheet } from './components/ShareSheet'
 import { Story } from './components/Story'
-import { generateDemoRecords } from './lib/demo'
 import { webShareBackend, type ShareBackend } from './lib/share/backend'
 import { buildSlides } from './lib/slides'
 import { computeStats } from './lib/stats'
 import { defaultPrefs, loadPrefs, savePrefs, type Prefs } from './lib/storage'
-import type { Dataset } from './lib/types'
+import type { CallRecord, Dataset } from './lib/types'
 import { CallsWrapped } from './native/plugin'
-import { defaultNativeYear, nativeToRecord, yearRange } from './native/records'
+import { applyContacts, defaultNativeYear, nativeToRecord, onlySavedRecords, savedFromCallLog, yearRange, type ContactInfo } from './native/records'
 import { createNativeShareBackend } from './native/shareNative'
 
 const SITE = 'https://calls-wrapped.de'
@@ -36,15 +35,32 @@ function readView(state: unknown): View {
 }
 
 /**
+ * Gleicht die Nummern des Jahres mit den Kontakten ab (Namen, Profilbilder, ob
+ * eingespeichert). Ohne Kontakte-Zugriff gilt als eingespeichert, was im
+ * Anrufverlauf einen Kontaktnamen hat.
+ */
+async function matchContacts(records: CallRecord[]): Promise<{ records: CallRecord[]; info: ContactInfo }> {
+  const numbers = [...new Set(records.map((r) => r.number).filter(Boolean))]
+  try {
+    const { contacts } = await CallsWrapped.getContacts({ numbers })
+    return applyContacts(records, contacts)
+  } catch {
+    return { records, info: { saved: savedFromCallLog(records), photos: new Map() } }
+  }
+}
+
+/**
  * Die Android-App: liest den Anrufverlauf des gewählten Jahres direkt über das
  * native Plugin (nach Freigabe) – ohne Export und ohne andere Apps.
  */
 export default function NativeApp() {
   const [view, setView] = useState<View>({ screen: 'home' })
   const [permission, setPermission] = useState<PermissionState | 'unknown'>('unknown')
+  const [contactsPermission, setContactsPermission] = useState<PermissionState | 'unknown'>('unknown')
   const [year, setYear] = useState(() => defaultNativeYear())
   const [yearOptions, setYearOptions] = useState<YearOption[]>([])
   const [dataset, setDataset] = useState<Dataset | null>(null)
+  const [contactInfo, setContactInfo] = useState<ContactInfo | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [prefs, setPrefsState] = useState<Prefs>(defaultPrefs)
@@ -57,6 +73,12 @@ export default function NativeApp() {
   useEffect(() => {
     overlays.current = { share: shareIndex !== null, gallery }
   }, [shareIndex, gallery])
+  /** Für die Rückkehr aus den Android-Einstellungen */
+  const settingsPending = useRef(false)
+  const current = useRef({ year, hasData: false })
+  useEffect(() => {
+    current.current = { year, hasData: dataset !== null }
+  }, [year, dataset])
 
   const go = useCallback((next: View, replace = false) => {
     try {
@@ -74,14 +96,15 @@ export default function NativeApp() {
     toastTimer.current = window.setTimeout(() => setToastMsg(null), 3400)
   }, [])
 
-  /** Liest genau ein Kalenderjahr aus dem Anrufverlauf. */
+  /** Liest genau ein Kalenderjahr aus dem Anrufverlauf und gleicht es mit den Kontakten ab. */
   const loadYear = useCallback(async (y: number) => {
     setLoading(true)
     setError(null)
     try {
       const { calls } = await CallsWrapped.getCalls(yearRange(y))
-      const records = calls.map(nativeToRecord).sort((a, b) => a.timestamp - b.timestamp)
+      const { records, info } = await matchContacts(calls.map(nativeToRecord).sort((a, b) => a.timestamp - b.timestamp))
       setDataset({ records, sources: ['Anrufverlauf'], importedAt: Date.now(), isDemo: false })
+      setContactInfo(info)
       setYear(y)
       return records.length
     } catch (e) {
@@ -135,8 +158,9 @@ export default function NativeApp() {
     void createNativeShareBackend().then(setBackend)
     void (async () => {
       try {
-        const { callLog } = await CallsWrapped.checkPermissions()
+        const { callLog, contacts } = await CallsWrapped.checkPermissions()
         setPermission(callLog)
+        setContactsPermission(contacts)
         if (callLog === 'granted') await openWrapped()
       } catch {
         setPermission('prompt')
@@ -144,6 +168,29 @@ export default function NativeApp() {
     })()
     return () => window.removeEventListener('popstate', onPop)
   }, [openWrapped])
+
+  // Zurück aus den Android-Einstellungen: Berechtigungen neu prüfen und ggf. neu laden
+  useEffect(() => {
+    const handle = CapApp.addListener('resume', () => {
+      if (!settingsPending.current) return
+      settingsPending.current = false
+      void (async () => {
+        try {
+          const { callLog, contacts } = await CallsWrapped.checkPermissions()
+          setPermission(callLog)
+          setContactsPermission(contacts)
+          if (callLog !== 'granted') return
+          if (current.current.hasData) await loadYear(current.current.year)
+          else await openWrapped()
+        } catch {
+          /* Fehler wird schon angezeigt */
+        }
+      })()
+    })
+    return () => {
+      void handle.then((h) => h.remove())
+    }
+  }, [loadYear, openWrapped])
 
   // Android-Zurück-Taste: erst Overlays schließen, dann zurück, sonst App verlassen
   useEffect(() => {
@@ -159,17 +206,24 @@ export default function NativeApp() {
     }
   }, [])
 
+  const openSettings = () => {
+    settingsPending.current = true
+    void CallsWrapped.openSettings()
+  }
+
+  /** Anrufliste (Pflicht) und Kontakte (optional) in einem Schritt freigeben. */
   const grant = async () => {
     setError(null)
     if (permission === 'granted') {
-      if (dataset && !dataset.isDemo) go({ screen: 'setup' })
+      if (dataset) go({ screen: 'setup' })
       else await openWrapped().catch(() => {})
       return
     }
     setLoading(true)
     try {
-      const { callLog } = await CallsWrapped.requestPermissions({ permissions: ['callLog'] })
+      const { callLog, contacts } = await CallsWrapped.requestPermissions({ permissions: ['callLog', 'contacts'] })
       setPermission(callLog)
+      setContactsPermission(contacts)
       if (callLog === 'granted') await openWrapped()
       else if (callLog !== 'denied') setError('Ohne Zugriff auf den Anrufverlauf kann kein Wrapped erstellt werden.')
     } catch (e) {
@@ -179,30 +233,34 @@ export default function NativeApp() {
     }
   }
 
-  const startDemo = () => {
-    const records = generateDemoRecords()
-    const current = new Date().getFullYear()
-    setDataset({ records, sources: ['Demo-Daten'], importedAt: Date.now(), isDemo: true })
-    setYearOptions([current, current - 1].map((y) => ({ year: y, calls: null })))
-    setYear(defaultNativeYear())
-    go({ screen: 'setup', story: true })
+  /** Kontakte nachträglich freigeben (für Profilbilder und genauere Erkennung). */
+  const grantContacts = async () => {
+    if (contactsPermission === 'denied') return openSettings()
+    try {
+      const { contacts } = await CallsWrapped.requestPermissions({ permissions: ['contacts'] })
+      setContactsPermission(contacts)
+      if (contacts === 'granted') await loadYear(year)
+    } catch {
+      /* Fehler wird schon angezeigt */
+    }
   }
 
-  const changeYear = (y: number) => {
-    if (dataset?.isDemo) return setYear(y)
-    void loadYear(y).catch(() => {})
-  }
+  const changeYear = (y: number) => void loadYear(y).catch(() => {})
 
   const setPrefs = (p: Prefs) => {
     setPrefsState(p)
-    if (!dataset?.isDemo) void savePrefs(p)
+    void savePrefs(p)
   }
 
   const openSite = (path: string) => void CallsWrapped.openUrl({ url: `${SITE}${path}` }).catch(() => toast(`Mehr unter ${SITE}${path}`))
 
+  // „Nur eingespeicherte Kontakte“: unbekannte Nummern fliegen vor der Auswertung raus
+  const savedRecords = useMemo(() => (dataset && contactInfo ? onlySavedRecords(dataset.records, contactInfo.saved) : null), [dataset, contactInfo])
+  const records = useMemo(() => (prefs.onlySaved && savedRecords ? savedRecords : (dataset?.records ?? [])), [prefs.onlySaved, savedRecords, dataset])
+
   const stats = useMemo(
-    () => (dataset ? computeStats(dataset.records, { year, renames: prefs.renames, hidden: prefs.hidden }) : null),
-    [dataset, year, prefs.renames, prefs.hidden],
+    () => (dataset ? computeStats(records, { year, renames: prefs.renames, hidden: prefs.hidden, photos: contactInfo?.photos }) : null),
+    [dataset, records, year, prefs.renames, prefs.hidden, contactInfo],
   )
   const slides = useMemo(() => (stats ? buildSlides(stats) : []), [stats])
 
@@ -221,8 +279,7 @@ export default function NativeApp() {
           busy={loading}
           error={error}
           onGrant={grant}
-          onOpenSettings={() => void CallsWrapped.openSettings()}
-          onDemo={startDemo}
+          onOpenSettings={openSettings}
           onPrivacy={() => openSite('/datenschutz/')}
           onImprint={() => openSite('/impressum/')}
         />
@@ -230,6 +287,15 @@ export default function NativeApp() {
       {view.screen === 'setup' && dataset && (
         <Setup
           dataset={dataset}
+          records={records}
+          photos={contactInfo?.photos}
+          savedOnly={{
+            on: prefs.onlySaved,
+            unsaved: savedRecords ? dataset.records.length - savedRecords.length : 0,
+            contacts: contactsPermission,
+            onChange: (onlySaved) => setPrefs({ ...prefs, onlySaved }),
+            onGrantContacts: () => void grantContacts(),
+          }}
           warnings={error ? [error] : []}
           year={year}
           onYear={changeYear}

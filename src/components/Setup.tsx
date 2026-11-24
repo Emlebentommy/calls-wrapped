@@ -1,14 +1,31 @@
+import type { PermissionState } from '@capacitor/core'
 import { useMemo } from 'react'
-import type { Dataset } from '../lib/types'
+import type { CallRecord, Dataset } from '../lib/types'
 import type { Prefs } from '../lib/storage'
 import { availableYears, computeStats, type YearInfo } from '../lib/stats'
 import { fmt, formatShortDate } from '../lib/format'
 import { Avatar } from './Avatar'
-import { ChevronLeft, EyeIcon, EyeOffIcon, LockIcon, PhoneIcon, PlayIcon, TrashIcon, UploadIcon } from './icons'
+import { ChevronLeft, ContactsIcon, EyeIcon, EyeOffIcon, LockIcon, PhoneIcon, PlayIcon, SettingsIcon, TrashIcon, UploadIcon } from './icons'
 import { Reveal } from './motion'
+
+/** App: Schalter „Nur eingespeicherte Kontakte“ */
+export interface SavedOnlyOption {
+  on: boolean
+  /** Einträge des Jahres von Nummern, die nicht eingespeichert sind */
+  unsaved: number
+  /** Kontakte-Berechtigung – ohne sie zählt der Name im Anrufverlauf */
+  contacts: PermissionState | 'unknown'
+  onChange: (on: boolean) => void
+  onGrantContacts: () => void
+}
 
 interface Props {
   dataset: Dataset
+  /** Einträge, die ausgewertet werden (nach Filtern) – sonst alle */
+  records?: CallRecord[]
+  /** App: Profilbilder aus den Kontakten */
+  photos?: Map<string, string>
+  savedOnly?: SavedOnlyOption
   warnings: string[]
   year: number
   onYear: (y: number) => void
@@ -26,17 +43,31 @@ interface Props {
   loading?: boolean
 }
 
-export function Setup({ dataset, warnings, year, onYear, prefs, onPrefs, onStart, onBack, onImport, onClear, yearOptions, onPrivacy, loading }: Props) {
+export function Setup({
+  dataset,
+  records = dataset.records,
+  photos,
+  savedOnly,
+  warnings,
+  year,
+  onYear,
+  prefs,
+  onPrefs,
+  onStart,
+  onBack,
+  onImport,
+  onClear,
+  yearOptions,
+  onPrivacy,
+  loading,
+}: Props) {
   const native = !!yearOptions
   const years: { year: number; calls: number | null }[] = useMemo(
     () => yearOptions ?? availableYears(dataset.records).map((y: YearInfo) => ({ year: y.year, calls: y.calls })),
     [dataset, yearOptions],
   )
   // Kontakte ohne Ausblendungen berechnen, damit man sie wieder einblenden kann
-  const stats = useMemo(
-    () => computeStats(dataset.records, { year, renames: prefs.renames }),
-    [dataset, year, prefs.renames],
-  )
+  const stats = useMemo(() => computeStats(records, { year, renames: prefs.renames, photos }), [records, year, prefs.renames, photos])
   const range = useMemo(() => {
     let min = Infinity
     let max = -Infinity
@@ -121,6 +152,8 @@ export function Setup({ dataset, warnings, year, onYear, prefs, onPrefs, onStart
             </div>
           )}
 
+          {savedOnly && <SavedOnlyCard option={savedOnly} disabled={loading} />}
+
           <Reveal delay={0.15}>
             <p className="section-label" style={{ marginTop: 22 }}>
               Welches Jahr?
@@ -152,7 +185,7 @@ export function Setup({ dataset, warnings, year, onYear, prefs, onPrefs, onStart
               <div className="contact-editor">
                 {editable.map((c) => (
                   <div key={c.key} className={`contact-row ${hidden.has(c.key) ? 'is-hidden' : ''}`}>
-                    <Avatar name={prefs.renames[c.key] ?? c.name} seed={c.key} size={40} />
+                    <Avatar name={prefs.renames[c.key] ?? c.name} seed={c.key} photo={c.photo} size={40} />
                     <input
                       defaultValue={prefs.renames[c.key] ?? (c.hasName ? c.name : '')}
                       placeholder={c.name}
@@ -196,5 +229,41 @@ export function Setup({ dataset, warnings, year, onYear, prefs, onPrefs, onStart
         </div>
       </div>
     </div>
+  )
+}
+
+function SavedOnlyCard({ option, disabled }: { option: SavedOnlyOption; disabled?: boolean }) {
+  const { on, unsaved, contacts } = option
+  const calls = (n: number) => `${fmt(n)} ${n === 1 ? 'Anruf' : 'Anrufe'}`
+  const hint = on
+    ? unsaved > 0
+      ? `${calls(unsaved)} von Nummern, die nicht in deinen Kontakten stehen, werden ignoriert.`
+      : 'Alle Anrufe sind von Nummern aus deinen Kontakten.'
+    : unsaved > 0
+      ? `Auch ${calls(unsaved)} von Nummern, die nicht in deinen Kontakten stehen, zählen mit.`
+      : 'Alle Anrufe zählen mit.'
+  return (
+    <Reveal delay={0.12} className="card saved-only">
+      <label className="saved-only-row">
+        <span className="saved-only-text">
+          <b>Nur eingespeicherte Kontakte</b>
+          <small>{hint}</small>
+        </span>
+        <span className="switch">
+          <input type="checkbox" role="switch" checked={on} disabled={disabled} onChange={(e) => option.onChange(e.target.checked)} />
+        </span>
+      </label>
+      {contacts !== 'granted' && contacts !== 'unknown' && (
+        <div className="saved-only-contacts">
+          <p>
+            Erkannt am Namen im Anrufverlauf. Mit Zugriff auf deine Kontakte klappt das genauer – und du siehst die Profilbilder.
+          </p>
+          <button className="btn btn-ghost btn-small" onClick={option.onGrantContacts} disabled={disabled}>
+            {contacts === 'denied' ? <SettingsIcon width={16} /> : <ContactsIcon width={16} />}
+            {contacts === 'denied' ? 'In den Einstellungen erlauben' : 'Kontakte freigeben'}
+          </button>
+        </div>
+      )}
+    </Reveal>
   )
 }

@@ -16,14 +16,15 @@ Wie ein Jahresrückblick für Musik, nur für deine Anrufe: Mit wem hast du am h
 Die Android-App liest den Anrufverlauf **direkt** – ohne Export und ohne andere Apps:
 
 1. App öffnen → kurze Erklärung, welche Daten gelesen werden → **„Anrufverlauf freigeben“**.
-2. Android fragt nach der Berechtigung **„Anrufliste“** (`READ_CALL_LOG`).
-3. Die App liest **nur die Anrufe eines Kalenderjahres** (Standard: laufendes Jahr, im Januar das Vorjahr; umschaltbar auf das Vorjahr) und nur Datum, Dauer, Art, Nummer und den gespeicherten Kontaktnamen.
-4. Story ansehen und Grafiken **direkt** an Instagram, WhatsApp, TikTok, Snapchat, Facebook, X oder Telegram teilen – oder in der Galerie speichern (Bilder › Calls Wrapped).
+2. Android fragt nach den Berechtigungen **„Anrufliste“** (`READ_CALL_LOG`, Pflicht) und **„Kontakte“** (`READ_CONTACTS`, freiwillig).
+3. Die App liest **nur die Anrufe eines Kalenderjahres** (Standard: laufendes Jahr, im Januar das Vorjahr; umschaltbar auf das Vorjahr) und nur Datum, Dauer, Art, Nummer und den gespeicherten Kontaktnamen. Mit Kontakte-Freigabe gleicht sie **nur diese Nummern** mit den Kontakten ab (eingespeichert?, Name, Profilbild).
+4. Schalter **„Nur eingespeicherte Kontakte“** (standardmäßig an): Anrufe von Nummern, die nicht in den Kontakten stehen, zählen nicht mit. Ohne Kontakte-Freigabe gilt als eingespeichert, was im Anrufverlauf einen Kontaktnamen hat.
+5. Story ansehen – mit den **Profilbildern** der Kontakte (nur in der App; auf den Teilen-Grafiken bleiben Initialen) und Grafiken **direkt** an Instagram, WhatsApp, TikTok, Snapchat, Facebook, X oder Telegram teilen – oder in der Galerie speichern (Bilder › Calls Wrapped).
 
 Der Anrufverlauf wird nur im Arbeitsspeicher ausgewertet, nicht gespeichert und nicht übertragen. App-Daten sind von Cloud-Backups ausgeschlossen. Die Oberfläche der App darf per Content-Security-Policy keine Verbindungen nach außen aufbauen.
 
 **Technik:** Capacitor 8 (echte Android-App, APK/AAB) mit eigenem nativen Plugin (`android/app/src/main/java/de/callswrapped/app/`):
-`CallLogReader` (Abfrage nur der benötigten Spalten im Jahreszeitraum), `CallsWrappedPlugin` (Berechtigung, Teilen per Intent/FileProvider, MediaStore), Tests mit Robolectric.
+`CallLogReader` (Abfrage nur der benötigten Spalten im Jahreszeitraum), `ContactLookup` (Abgleich einzelner Nummern per `PhoneLookup`, Profilbilder quadratisch auf 256 px verkleinert), `CallsWrappedPlugin` (Berechtigungen, Teilen per Intent/FileProvider, MediaStore), Tests mit Robolectric.
 
 ### App bauen
 

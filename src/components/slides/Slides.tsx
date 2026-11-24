@@ -134,7 +134,7 @@ function FirstCallSlide({ stats, slide }: SlideProps) {
         animate={{ y: 0, opacity: 1, scale: 1 }}
         transition={{ type: 'spring', stiffness: 220, damping: 20, delay: 1.6 }}
       >
-        <Avatar name={f.contact.name} seed={f.contact.key} size="calc(var(--u) * 13)" />
+        <Avatar name={f.contact.name} seed={f.contact.key} photo={f.contact.photo} size="calc(var(--u) * 13)" />
         <div className="call-card-text">
           <b>{f.contact.name}</b>
           <span>
@@ -192,7 +192,7 @@ function CallsSlide({ stats, slide }: SlideProps) {
       <div className="avatar-cloud" aria-hidden>
         {people.map((c, i) => (
           <Pop key={c.key} delay={1.6 + i * 0.07} rotate={i % 2 ? 20 : -20}>
-            <Avatar name={c.name} seed={c.key} size={`calc(var(--u) * ${i < 3 ? 11 : 8})`} />
+            <Avatar name={c.name} seed={c.key} photo={c.photo} size={`calc(var(--u) * ${i < 3 ? 11 : 8})`} />
           </Pop>
         ))}
       </div>
@@ -229,7 +229,7 @@ function ContactHero({ c, delay, size = 34 }: { c: ContactStats; delay: number; 
     <>
       <Pop delay={delay} className="hero-avatar">
         <span className="hero-avatar-glow" style={{ background: avatarGradient(c.key) }} />
-        <Avatar name={c.name} seed={c.key} size={`calc(var(--u) * ${size})`} />
+        <Avatar name={c.name} seed={c.key} photo={c.photo} size={`calc(var(--u) * ${size})`} />
       </Pop>
       <Reveal delay={delay + 0.35}>
         <div className="s-big" style={fit(c.name, 13, 84, 0.78)}>
@@ -293,7 +293,7 @@ function TopListSlide({ stats, slide }: SlideProps) {
               transition={{ duration: 1, delay: 1.3 + i * 0.22, ease }}
             />
             <span className="toplist-rank">{i + 1}</span>
-            <Avatar name={c.name} seed={c.key} size="calc(var(--u) * 10)" />
+            <Avatar name={c.name} seed={c.key} photo={c.photo} size="calc(var(--u) * 10)" />
             <span className="toplist-name">{c.name}</span>
             <span className="toplist-value">{fmt(c.calls)}×</span>
           </motion.li>
@@ -339,7 +339,7 @@ function DurationKingSlide({ stats, slide }: SlideProps) {
       <Kicker>Die meiste Zeit mit</Kicker>
       <Pop delay={0.3} rotate={0}>
         <Ring fraction={share} delay={0.8}>
-          <Avatar name={c.name} seed={c.key} size="calc(var(--u) * 30)" />
+          <Avatar name={c.name} seed={c.key} photo={c.photo} size="calc(var(--u) * 30)" />
         </Ring>
       </Pop>
       <Reveal delay={0.7}>
@@ -636,7 +636,7 @@ function SummarySlide({ stats, slide, onShare, onGallery, onReplay, onHome, endA
         {stats.topByDuration.slice(0, 3).map((c, i) => (
           <div key={c.key} className={`sa sa-${i}`}>
             <Pop delay={0.3 + i * 0.12}>
-              <Avatar name={c.name} seed={c.key} size={`calc(var(--u) * ${i === 0 ? 22 : 16})`} />
+              <Avatar name={c.name} seed={c.key} photo={c.photo} size={`calc(var(--u) * ${i === 0 ? 22 : 16})`} />
             </Pop>
           </div>
         ))}

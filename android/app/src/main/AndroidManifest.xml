@@ -3,6 +3,8 @@
 
     <!-- Einzige sensible Berechtigung: den Anrufverlauf lesen (wird erst nach Erklärung in der App angefragt) -->
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <!-- Optional: gespeicherte Kontakte erkennen, Namen und Profilbilder anzeigen -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
     <!-- Von Capacitor vorgegeben; die App selbst lädt keine Inhalte aus dem Internet -->
     <uses-permission android:name="android.permission.INTERNET" />
 

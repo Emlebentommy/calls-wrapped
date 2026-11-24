@@ -100,6 +100,15 @@ describe('Statistik', () => {
     expect(renamed.topByDuration.map((c) => c.name)).toEqual(['Mama', 'Paketbote'])
   })
 
+  it('zeigt Profilbilder aus den Kontakten', () => {
+    const photo = 'data:image/jpeg;base64,AAAA'
+    // Foto hängt am Festnetz – gilt trotzdem für die ganze Person
+    const st = computeStats(records, { year: 2026, now: new Date('2026-11-24T12:00:00'), photos: new Map([[numberKey('+49301111111'), photo]]) })
+    expect(st.contacts.find((c) => c.name === 'Mama')?.photo).toBe(photo)
+    expect(st.contacts.find((c) => c.name === 'Lisa')?.photo).toBeUndefined()
+    expect(s.contacts.find((c) => c.name === 'Mama')?.photo).toBeUndefined()
+  })
+
   it('berechnet die längste Serie über Monatsgrenzen', () => {
     expect(longestStreak(['2026-01-30', '2026-01-31', '2026-02-01', '2026-02-03']).days).toBe(3)
     expect(longestStreak([]).days).toBe(0)

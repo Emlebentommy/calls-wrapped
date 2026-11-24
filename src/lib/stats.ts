@@ -11,6 +11,8 @@ export interface Contact {
   /** Häufigste Nummer dieses Kontakts ('' bei unterdrückter Nummer) */
   number: string
   isPrivate: boolean
+  /** Profilbild aus den Kontakten (data:-URL), falls vorhanden */
+  photo?: string
 }
 
 export interface Streak {
@@ -109,7 +111,7 @@ export const isMissed = (r: CallRecord) =>
  * Festnetz) wird über den Kontaktnamen zusammengefasst; Nummern ohne Namen
  * bekommen den Namen, der irgendwo sonst für diese Nummer auftaucht.
  */
-export function buildContactResolver(records: CallRecord[], renames: Record<string, string> = {}) {
+export function buildContactResolver(records: CallRecord[], renames: Record<string, string> = {}, photos?: Map<string, string>) {
   const nameVotes = new Map<string, Map<string, number>>()
   for (const r of records) {
     const name = cleanName(r.name)
@@ -146,6 +148,10 @@ export function buildContactResolver(records: CallRecord[], renames: Record<stri
         numberVotes: new Map(),
       }
       contacts.set(key, c)
+    }
+    if (!c.photo && photos && r.number) {
+      const photo = photos.get(nk)
+      if (photo) c.photo = photo
     }
     if (r.number) {
       const v = (c.numberVotes.get(r.number) ?? 0) + 1
@@ -238,11 +244,13 @@ export interface StatsOptions {
   now?: Date
   renames?: Record<string, string>
   hidden?: string[]
+  /** Nummern-Schlüssel → Profilbild */
+  photos?: Map<string, string>
 }
 
 export function computeStats(allRecords: CallRecord[], opts: StatsOptions): WrappedStats {
   const now = opts.now ?? new Date()
-  const resolve = buildContactResolver(allRecords, opts.renames)
+  const resolve = buildContactResolver(allRecords, opts.renames, opts.photos)
   const hidden = new Set(opts.hidden ?? [])
 
   const inPeriod = allRecords.filter((r) => {
@@ -276,6 +284,7 @@ export function computeStats(allRecords: CallRecord[], opts: StatsOptions): Wrap
     s.name = c.name
     s.number = c.number
     s.hasName = c.hasName
+    s.photo = c.photo
     return s
   }
 
