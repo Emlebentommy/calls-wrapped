@@ -109,6 +109,13 @@ export const EyeIcon = (p: P) => (
   </svg>
 )
 
+export const HomeIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M3 10.5 12 3l9 7.5" />
+    <path d="M5 9.5V21h14V9.5" />
+    <path d="M10 21v-6h4v6" />
+  </svg>
+)
 export const CheckIcon = (p: P) => (
   <svg {...base(p)}>
     <path d="M20 6 9 17l-5-5" />

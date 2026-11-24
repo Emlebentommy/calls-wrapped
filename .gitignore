@@ -28,3 +28,4 @@ test-results
 playwright-report
 dist-single
 dist-native
+dist-demo

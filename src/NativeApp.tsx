@@ -252,6 +252,11 @@ export default function NativeApp() {
           onClose={closeStory}
           onShare={(i) => setShareIndex(i)}
           onGallery={() => setGallery(true)}
+          onHome={() => {
+            setShareIndex(null)
+            setGallery(false)
+            go({ screen: 'home' })
+          }}
         />
       )}
 

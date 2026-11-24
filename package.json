@@ -17,7 +17,8 @@
     "build:native": "tsc -b && vite build --mode native",
     "android:sync": "npm run build:native && cap sync android",
     "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug",
-    "android:test": "cd android && ./gradlew testDebugUnitTest"
+    "android:test": "cd android && ./gradlew testDebugUnitTest",
+    "build:demo": "tsc -b && vite build --mode demo"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",

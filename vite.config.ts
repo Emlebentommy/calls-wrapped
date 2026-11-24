@@ -7,6 +7,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile'
  *  - (Standard)  Web-App für GitHub Pages & Co. → dist/
  *  - single      alles in einer HTML-Datei (Vorschau/Weitergabe) → dist-single/
  *  - native      Oberfläche der Android-App (Capacitor) → dist-native/
+ *  - demo        reine Demo für calls-wrapped.de/demo → dist-demo/
  */
 
 /** Strenge Content-Security-Policy für die App: keine Verbindungen nach außen. */
@@ -42,9 +43,10 @@ export default defineConfig(({ mode }) => ({
   define: {
     __SINGLE_FILE__: JSON.stringify(mode === 'single'),
     __NATIVE__: JSON.stringify(mode === 'native'),
+    __SITE_DEMO__: JSON.stringify(mode === 'demo'),
   },
   build: {
-    outDir: mode === 'single' ? 'dist-single' : mode === 'native' ? 'dist-native' : 'dist',
+    outDir: mode === 'single' ? 'dist-single' : mode === 'native' ? 'dist-native' : mode === 'demo' ? 'dist-demo' : 'dist',
     assetsInlineLimit: mode === 'single' ? 100_000_000 : 4096,
     chunkSizeWarningLimit: 1500,
   },

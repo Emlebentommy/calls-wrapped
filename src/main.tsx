@@ -22,7 +22,7 @@ createRoot(document.getElementById('root')!).render(
 )
 
 // Offline-Unterstützung (nur in der normalen, gehosteten Web-Version)
-if (import.meta.env.PROD && !__SINGLE_FILE__ && !__NATIVE__ && 'serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
+if (import.meta.env.PROD && !__SINGLE_FILE__ && !__NATIVE__ && !__SITE_DEMO__ && 'serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {})
   })

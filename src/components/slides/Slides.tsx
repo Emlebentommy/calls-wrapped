@@ -18,7 +18,7 @@ import {
 } from '../../lib/format'
 import { Avatar, avatarGradient } from '../Avatar'
 import { Decor } from '../Decor'
-import { GridIcon, PhoneIcon, ReplayIcon, ShareIcon } from '../icons'
+import { GridIcon, HomeIcon, PhoneIcon, ReplayIcon, ShareIcon } from '../icons'
 import { CountUp, Pop, Reveal, WordReveal, ease, useDelayed } from '../motion'
 import { useEffect } from 'react'
 
@@ -29,6 +29,8 @@ export interface SlideProps {
   onShare: () => void
   onGallery: () => void
   onReplay: () => void
+  onHome?: () => void
+  endAction?: 'replay' | 'home'
 }
 
 // ---------------------------------------------------------------------------
@@ -615,7 +617,7 @@ function PersonalitySlide({ stats, slide, confetti }: SlideProps) {
   )
 }
 
-function SummarySlide({ stats, slide, onShare, onGallery, onReplay }: SlideProps) {
+function SummarySlide({ stats, slide, onShare, onGallery, onReplay, onHome, endAction }: SlideProps) {
   const year = stats.year === null ? 'Alle Jahre' : String(stats.year)
   const tiles: [string, string][] = [
     ['Minuten', fmt(stats.totals.seconds / 60)],
@@ -681,9 +683,15 @@ function SummarySlide({ stats, slide, onShare, onGallery, onReplay }: SlideProps
           <button className="btn btn-ghost" onClick={onGallery} aria-label="Alle Karten">
             <GridIcon width={20} /> Alle Karten
           </button>
-          <button className="btn btn-ghost icon-only" onClick={onReplay} aria-label="Nochmal ansehen">
-            <ReplayIcon width={20} />
-          </button>
+          {endAction === 'home' && onHome ? (
+            <button className="btn btn-ghost icon-only" onClick={onHome} aria-label="Zur Startseite">
+              <HomeIcon width={20} />
+            </button>
+          ) : (
+            <button className="btn btn-ghost icon-only" onClick={onReplay} aria-label="Nochmal ansehen">
+              <ReplayIcon width={20} />
+            </button>
+          )}
         </div>
       </Reveal>
     </Shell>

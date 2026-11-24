@@ -14,6 +14,10 @@ interface Props {
   onClose: () => void
   onShare: (index: number) => void
   onGallery: () => void
+  /** Logo antippen → Startseite */
+  onHome?: () => void
+  /** Letzte Slide: „Nochmal“ oder „Zur Startseite“ */
+  endAction?: 'replay' | 'home'
 }
 
 const variants = {
@@ -22,7 +26,7 @@ const variants = {
   exit: (dir: number) => ({ opacity: 0, scale: 0.96, x: dir >= 0 ? '-6%' : '6%' }),
 }
 
-export function Story({ stats, slides, externalPause, onClose, onShare, onGallery }: Props) {
+export function Story({ stats, slides, externalPause, onClose, onShare, onGallery, onHome, endAction = 'replay' }: Props) {
   const [index, setIndex] = useState(0)
   const [dir, setDir] = useState(1)
   const [holding, setHolding] = useState(false)
@@ -183,6 +187,8 @@ export function Story({ stats, slides, externalPause, onClose, onShare, onGaller
               onShare={() => onShare(index)}
               onGallery={onGallery}
               onReplay={() => go(0)}
+              onHome={onHome}
+              endAction={endAction}
             />
           </motion.div>
         </AnimatePresence>
@@ -210,12 +216,21 @@ export function Story({ stats, slides, externalPause, onClose, onShare, onGaller
         </div>
 
         <div className="story-top">
-          <span className="brand" style={{ color: slide.theme.fg }}>
-            <span className="brand-mark">
-              <PhoneIcon />
+          {onHome ? (
+            <button className="brand" style={{ color: slide.theme.fg }} onClick={onHome} aria-label="Calls Wrapped – zur Startseite">
+              <span className="brand-mark">
+                <PhoneIcon />
+              </span>
+              Calls Wrapped
+            </button>
+          ) : (
+            <span className="brand" style={{ color: slide.theme.fg }}>
+              <span className="brand-mark">
+                <PhoneIcon />
+              </span>
+              Calls Wrapped
             </span>
-            Calls Wrapped
-          </span>
+          )}
           <div className="actions">
             <button
               className="icon-btn"

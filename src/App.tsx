@@ -55,14 +55,17 @@ export default function App() {
     toastTimer.current = window.setTimeout(() => setToastMsg(null), 3400)
   }, [])
 
-  const startDemo = useCallback(() => {
-    const records = generateDemoRecords()
-    setDataset({ records, sources: ['Demo-Daten'], importedAt: Date.now(), isDemo: true })
-    setWarnings([])
-    setYear(defaultYear(availableYears(records)) ?? new Date().getFullYear())
-    setPrefsState(defaultPrefs())
-    go({ screen: 'setup', story: true })
-  }, [go])
+  const startDemo = useCallback(
+    (replace = false) => {
+      const records = generateDemoRecords()
+      setDataset({ records, sources: ['Demo-Daten'], importedAt: Date.now(), isDemo: true })
+      setWarnings([])
+      setYear(defaultYear(availableYears(records)) ?? new Date().getFullYear())
+      setPrefsState(defaultPrefs())
+      go({ screen: 'setup', story: true }, replace)
+    },
+    [go],
+  )
 
   // Gespeicherte Daten laden & Browser-Zurück unterstützen
   useEffect(() => {
@@ -77,6 +80,11 @@ export default function App() {
       setView(readView(e.state))
     }
     window.addEventListener('popstate', onPop)
+    // Demo auf calls-wrapped.de/demo: sofort die Story, ohne gespeicherte Daten anzufassen
+    if (__SITE_DEMO__) {
+      void Promise.resolve().then(() => startDemo(true))
+      return () => window.removeEventListener('popstate', onPop)
+    }
     void (async () => {
       const [saved, p] = await Promise.all([loadDataset(), loadPrefs()])
       if (saved && saved.records.length) {
@@ -132,11 +140,23 @@ export default function App() {
     toast('Alle Daten wurden von diesem Gerät gelöscht.')
   }
 
+  /** Zurück zur Startseite – in der Website-Demo ist das calls-wrapped.de */
+  const goHome = useCallback(() => {
+    if (__SITE_DEMO__) {
+      window.location.href = '/'
+      return
+    }
+    setShareIndex(null)
+    setGallery(false)
+    go({ screen: 'landing' })
+  }, [go])
+
   const closeStory = useCallback(() => {
+    if (__SITE_DEMO__) return goHome()
     setShareIndex(null)
     setGallery(false)
     go({ screen: 'setup', story: false }, true)
-  }, [go])
+  }, [go, goHome])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -145,10 +165,10 @@ export default function App() {
           hasSaved={hasSaved && !!dataset && !dataset.isDemo}
           onContinue={() => go({ screen: 'setup' })}
           onImport={() => go({ screen: 'import' })}
-          onDemo={startDemo}
+          onDemo={() => startDemo()}
         />
       )}
-      {view.screen === 'import' && <ImportScreen onBack={() => go({ screen: 'landing' })} onFiles={onFiles} onDemo={startDemo} />}
+      {view.screen === 'import' && <ImportScreen onBack={() => go({ screen: 'landing' })} onFiles={onFiles} onDemo={() => startDemo()} />}
       {view.screen === 'setup' && dataset && (
         <Setup
           dataset={dataset}
@@ -173,6 +193,8 @@ export default function App() {
           onClose={closeStory}
           onShare={(i) => setShareIndex(i)}
           onGallery={() => setGallery(true)}
+          onHome={goHome}
+          endAction={__SITE_DEMO__ ? 'home' : 'replay'}
         />
       )}
 
