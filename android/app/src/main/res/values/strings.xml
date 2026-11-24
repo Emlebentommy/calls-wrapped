@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Calls Wrapped</string>
+    <string name="title_activity_main">Calls Wrapped</string>
+    <string name="package_name">de.callswrapped.app</string>
+    <string name="custom_url_scheme">de.callswrapped.app</string>
+</resources>

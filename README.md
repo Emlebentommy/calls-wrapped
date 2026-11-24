@@ -8,9 +8,47 @@ Wie ein Jahresrückblick für Musik, nur für deine Anrufe: Mit wem hast du am h
 - 📲 **Direkt teilen**: Jede Slide als Grafik für Instagram-/WhatsApp-Story (9:16) oder als Post (4:5) – über das Teilen-Menü des Handys in Instagram, WhatsApp, TikTok, Snapchat, Facebook, X, Telegram …
 - 🙈 **„Namen kürzen“**: Auf geteilten Grafiken auf Wunsch nur Initialen; Telefonnummern werden immer maskiert
 - 🔒 **100 % privat**: Die Auswertung läuft komplett im Browser. Es gibt keinen Server, nichts wird hochgeladen
-- 📱 **Installierbar** als App auf dem Homescreen (PWA), funktioniert auch offline
+- 🤖 **Android-App**: liest den Anrufverlauf direkt (nach Freigabe) – nur die Anrufe eines Jahres
+- 📱 **Web-App** zusätzlich installierbar auf dem Homescreen (PWA), funktioniert auch offline
 
-## So kommst du an deine Anrufliste
+## Android-App
+
+Die Android-App liest den Anrufverlauf **direkt** – ohne Export und ohne andere Apps:
+
+1. App öffnen → kurze Erklärung, welche Daten gelesen werden → **„Anrufverlauf freigeben“**.
+2. Android fragt nach der Berechtigung **„Anrufliste“** (`READ_CALL_LOG`).
+3. Die App liest **nur die Anrufe eines Kalenderjahres** (Standard: laufendes Jahr, im Januar das Vorjahr; umschaltbar auf das Vorjahr) und nur Datum, Dauer, Art, Nummer und den gespeicherten Kontaktnamen.
+4. Story ansehen und Grafiken **direkt** an Instagram, WhatsApp, TikTok, Snapchat, Facebook, X oder Telegram teilen – oder in der Galerie speichern (Bilder › Calls Wrapped).
+
+Der Anrufverlauf wird nur im Arbeitsspeicher ausgewertet, nicht gespeichert und nicht übertragen. App-Daten sind von Cloud-Backups ausgeschlossen. Die Oberfläche der App darf per Content-Security-Policy keine Verbindungen nach außen aufbauen.
+
+**Technik:** Capacitor 8 (echte Android-App, APK/AAB) mit eigenem nativen Plugin (`android/app/src/main/java/de/callswrapped/app/`):
+`CallLogReader` (Abfrage nur der benötigten Spalten im Jahreszeitraum), `CallsWrappedPlugin` (Berechtigung, Teilen per Intent/FileProvider, MediaStore), Tests mit Robolectric.
+
+### App bauen
+
+Voraussetzungen: Node.js 22+, JDK 21, Android SDK (Platform 36).
+
+```bash
+npm run android:build
+```
+
+Das erzeugt `android/app/build/outputs/apk/debug/app-debug.apk` zum direkten Installieren. Weitere Befehle: `npm run android:sync` (Oberfläche bauen und ins Android-Projekt kopieren), `npm run android:test` (native Tests), danach `npx cap open android` für Android Studio.
+
+Ohne lokale Einrichtung: Der Workflow **Android** (`.github/workflows/android.yml`) baut bei jedem Push eine Debug-APK – unter *Actions → Android → Artifacts → calls-wrapped-debug-apk* herunterladen, aufs Handy kopieren und installieren (Installation aus unbekannten Quellen erlauben).
+
+### Für Google Play
+
+1. Upload-Schlüssel erzeugen (einmalig, gut aufbewahren):
+   ```bash
+   keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
+   ```
+2. Entweder lokal `android/keystore.properties` anlegen (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`; wird nicht committet) und `cd android && ./gradlew bundleRelease` ausführen – oder die Repository-Secrets `CW_KEYSTORE_BASE64` (Inhalt von `base64 -w0 upload.jks`), `CW_KEYSTORE_PASSWORD`, `CW_KEY_ALIAS` und `CW_KEY_PASSWORD` setzen; dann liefert der Workflow zusätzlich ein signiertes `app-release.aab`.
+3. **Wichtig:** `READ_CALL_LOG` gehört bei Google Play zu den eingeschränkten Berechtigungen. Für die Veröffentlichung muss in der Play Console die *Berechtigungserklärung* ausgefüllt werden, und Google lässt die Berechtigung nur für bestimmte Kernfunktionen zu. Eine reine Statistik-App ist dort nicht ausdrücklich vorgesehen – eine Ablehnung ist möglich. Die Datenschutzerklärung (calls-wrapped.de/datenschutz) und die Erklärung in der App vor der Abfrage sind dafür bereits vorbereitet.
+
+> iPhone: Apple erlaubt Apps keinen Zugriff auf die Anrufliste. Eine iOS-Version kann deshalb nur mit dem Import-Weg der Web-App arbeiten.
+
+## So kommst du an deine Anrufliste (Web-App)
 
 ### Android
 1. App **„SMS Backup & Restore“** (SyncTech) aus dem Play Store installieren.
@@ -63,8 +101,10 @@ npm run dev
 | `npm run dev` | Entwicklungsserver mit Hot Reload |
 | `npm run build` | Produktions-Build nach `dist/` |
 | `npm run build:single` | Alles in **eine** HTML-Datei (`dist-single/index.html`), z. B. zum Weitergeben |
+| `npm run build:native` | Oberfläche der Android-App (`dist-native/`) |
+| `npm run android:build` | Android-App bauen (Debug-APK) |
 | `npm test` | Unit-Tests (Parser, Statistik, Formatierung) |
-| `npm run test:e2e` | Browser-Tests mit Playwright (vorher `npm run build`) |
+| `npm run test:e2e` | Browser-Tests mit Playwright für Web-App und App-Oberfläche (vorher `npm run build` und `npm run build:native`) |
 | `npm run check` | Lint + Typprüfung + Unit-Tests |
 
 ### Aufbau

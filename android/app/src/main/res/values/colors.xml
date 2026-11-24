@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cw_background">#0C0820</color>
+    <color name="cw_indigo">#2A12D6</color>
+    <color name="cw_violet">#5B1CFF</color>
+    <color name="cw_lime">#D6FF3B</color>
+    <color name="cw_ink">#12082E</color>
+    <color name="colorPrimary">#2A12D6</color>
+    <color name="colorPrimaryDark">#0C0820</color>
+    <color name="colorAccent">#D6FF3B</color>
+</resources>

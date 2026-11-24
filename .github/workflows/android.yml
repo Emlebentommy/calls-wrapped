@@ -1,0 +1,54 @@
+name: Android
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Optional für Store-Builds (Repository-Secrets): Keystore als Base64 und Zugangsdaten
+      CW_KEYSTORE_BASE64: ${{ secrets.CW_KEYSTORE_BASE64 }}
+      CW_KEYSTORE_PASSWORD: ${{ secrets.CW_KEYSTORE_PASSWORD }}
+      CW_KEY_ALIAS: ${{ secrets.CW_KEY_ALIAS }}
+      CW_KEY_PASSWORD: ${{ secrets.CW_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - name: Oberfläche für die App bauen
+        run: npm run build:native
+      - name: In das Android-Projekt kopieren
+        run: npx cap sync android
+      - name: Native Tests und Debug-APK
+        working-directory: android
+        run: ./gradlew testDebugUnitTest assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calls-wrapped-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Signiertes App-Bundle für Google Play (nur mit Keystore-Secrets)
+        if: env.CW_KEYSTORE_BASE64 != ''
+        working-directory: android
+        run: |
+          echo "$CW_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          CW_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks" ./gradlew bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        if: env.CW_KEYSTORE_BASE64 != ''
+        with:
+          name: calls-wrapped-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab

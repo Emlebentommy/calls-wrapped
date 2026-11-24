@@ -46,7 +46,7 @@ test('Import einer Android-Sicherung (SMS Backup & Restore)', async ({ page }) =
   await page.locator('input[type=file]').setInputFiles(fixture('calls-beispiel.xml'))
   await expect(page.getByRole('heading', { name: /Alles bereit/ })).toBeVisible()
   await expect(page.getByText('SMS Backup & Restore (Android)', { exact: false })).toBeVisible()
-  await page.getByRole('button', { name: /Mein Wrapped starten/ }).click()
+  await page.getByRole('button', { name: /Mein Wrapped \d{4} starten/ }).click()
   await expect(page.locator('.story-progress > div').first()).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('heading', { name: /Alles bereit/ })).toBeVisible()

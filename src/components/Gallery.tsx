@@ -3,12 +3,13 @@ import { useEffect, useState } from 'react'
 import type { SlideDef } from '../lib/slides'
 import type { WrappedStats } from '../lib/stats'
 import { canvasToBlob, cardFileName, renderCard } from '../lib/share/cards'
-import { shareFiles } from '../lib/share/share'
+import type { ShareBackend } from '../lib/share/backend'
 import { CloseIcon, ShareIcon } from './icons'
 
 interface Props {
   stats: WrappedStats
   slides: SlideDef[]
+  backend: ShareBackend
   anonymize: boolean
   onPick: (index: number) => void
   onClose: () => void
@@ -16,7 +17,7 @@ interface Props {
 }
 
 /** Übersicht aller Teilen-Grafiken – einzeln oder alle auf einmal teilen. */
-export function Gallery({ stats, slides, anonymize, onPick, onClose, toast }: Props) {
+export function Gallery({ stats, slides, backend, anonymize, onPick, onClose, toast }: Props) {
   const shareable = slides.map((s, i) => ({ s, i })).filter(({ s }) => s.kind !== 'intro')
   const [files, setFiles] = useState<(File | null)[]>(() => shareable.map(() => null))
   const [urls, setUrls] = useState<string[]>([])
@@ -50,14 +51,12 @@ export function Gallery({ stats, slides, anonymize, onPick, onClose, toast }: Pr
 
   const ready = files.every(Boolean)
   const shareAll = async () => {
-    const res = await shareFiles(
-      files.filter((f): f is File => !!f),
-      `Mein Calls Wrapped ${stats.year ?? ''} 📞 #CallsWrapped`,
-      'Mein Calls Wrapped',
-      `calls-wrapped-${stats.year ?? 'alle'}.zip`,
-    )
-    if (res === 'downloaded') toast(`ZIP mit ${files.length} Karten gespeichert.`)
-    else if (res === 'failed') toast('Speichern hat hier nicht geklappt.')
+    const all = files.filter((f): f is File => !!f)
+    const text = `Mein Calls Wrapped ${stats.year ?? ''} 📞 #CallsWrapped`
+    let res = backend.canShare ? await backend.share(all, text) : 'failed'
+    if (res === 'failed' && backend.kind === 'web') res = await backend.save(all, `calls-wrapped-${stats.year ?? 'alle'}.zip`)
+    if (res === 'downloaded') toast(backend.kind === 'native' ? `${all.length} Karten in der Galerie gespeichert.` : `ZIP mit ${all.length} Karten gespeichert.`)
+    else if (res === 'failed') toast('Teilen hat hier nicht geklappt.')
   }
 
   return (

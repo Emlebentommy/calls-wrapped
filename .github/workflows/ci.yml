@@ -25,6 +25,8 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Build (Android-Oberfläche)
+        run: npm run build:native
       - name: Browser installieren
         run: npx playwright install --with-deps chromium
       - name: Browser-Tests

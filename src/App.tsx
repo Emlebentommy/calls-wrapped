@@ -12,6 +12,7 @@ import { importFiles } from './lib/parsers'
 import { buildSlides } from './lib/slides'
 import { availableYears, computeStats, defaultYear } from './lib/stats'
 import { clearAll, defaultPrefs, loadDataset, loadPrefs, saveDataset, savePrefs, type Prefs } from './lib/storage'
+import { webShareBackend } from './lib/share/backend'
 import { loadSqlJs } from './lib/sqlLoader'
 import type { Dataset } from './lib/types'
 
@@ -31,7 +32,7 @@ export default function App() {
   const [dataset, setDataset] = useState<Dataset | null>(null)
   const [hasSaved, setHasSaved] = useState(false)
   const [warnings, setWarnings] = useState<string[]>([])
-  const [year, setYear] = useState<number | null>(null)
+  const [year, setYear] = useState<number>(() => new Date().getFullYear())
   const [prefs, setPrefsState] = useState<Prefs>(defaultPrefs)
   const [shareIndex, setShareIndex] = useState<number | null>(null)
   const [gallery, setGallery] = useState(false)
@@ -58,7 +59,7 @@ export default function App() {
     const records = generateDemoRecords()
     setDataset({ records, sources: ['Demo-Daten'], importedAt: Date.now(), isDemo: true })
     setWarnings([])
-    setYear(defaultYear(availableYears(records)))
+    setYear(defaultYear(availableYears(records)) ?? new Date().getFullYear())
     setPrefsState(defaultPrefs())
     go({ screen: 'setup', story: true })
   }, [go])
@@ -82,7 +83,7 @@ export default function App() {
         setHasSaved(true)
         setDataset((d) => d ?? saved)
         setPrefsState(p)
-        setYear((y) => y ?? defaultYear(availableYears(saved.records)))
+        setYear(defaultYear(availableYears(saved.records)) ?? new Date().getFullYear())
       }
       if (/demo/.test(location.hash)) startDemo()
     })()
@@ -113,7 +114,7 @@ export default function App() {
     if (summary.namesFromContacts > 0) info.push(`${fmt(summary.namesFromContacts)} Anrufe haben über deine Kontakte einen Namen bekommen.`)
     setDataset(ds)
     setWarnings([...summary.warnings, ...info])
-    setYear(defaultYear(availableYears(ds.records)))
+    setYear(defaultYear(availableYears(ds.records)) ?? new Date().getFullYear())
     const p = await loadPrefs()
     setPrefsState(p)
     await saveDataset(ds)
@@ -179,6 +180,7 @@ export default function App() {
         <Gallery
           stats={stats}
           slides={slides}
+          backend={webShareBackend}
           anonymize={prefs.anonymize}
           onPick={(i) => {
             setGallery(false)
@@ -192,6 +194,7 @@ export default function App() {
         <ShareSheet
           stats={stats}
           slide={slides[shareIndex]}
+          backend={webShareBackend}
           anonymize={prefs.anonymize}
           onAnonymize={(anonymize) => setPrefs({ ...prefs, anonymize })}
           onClose={() => setShareIndex(null)}

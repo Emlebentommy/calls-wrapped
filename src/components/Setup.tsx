@@ -4,24 +4,34 @@ import type { Prefs } from '../lib/storage'
 import { availableYears, computeStats, type YearInfo } from '../lib/stats'
 import { fmt, formatShortDate } from '../lib/format'
 import { Avatar } from './Avatar'
-import { ChevronLeft, EyeIcon, EyeOffIcon, PhoneIcon, PlayIcon, TrashIcon, UploadIcon } from './icons'
+import { ChevronLeft, EyeIcon, EyeOffIcon, LockIcon, PhoneIcon, PlayIcon, TrashIcon, UploadIcon } from './icons'
 import { Reveal } from './motion'
 
 interface Props {
   dataset: Dataset
   warnings: string[]
-  year: number | null
-  onYear: (y: number | null) => void
+  year: number
+  onYear: (y: number) => void
   prefs: Prefs
   onPrefs: (p: Prefs) => void
   onStart: () => void
   onBack: () => void
-  onImport: () => void
-  onClear: () => void
+  /** Web: andere Datei laden / Daten löschen */
+  onImport?: () => void
+  onClear?: () => void
+  /** App: Jahre zur Auswahl (Anzahl Gespräche, null = noch unbekannt) */
+  yearOptions?: { year: number; calls: number | null }[]
+  /** App: Hinweis zum Datenschutz öffnen */
+  onPrivacy?: () => void
+  loading?: boolean
 }
 
-export function Setup({ dataset, warnings, year, onYear, prefs, onPrefs, onStart, onBack, onImport, onClear }: Props) {
-  const years: YearInfo[] = useMemo(() => availableYears(dataset.records), [dataset])
+export function Setup({ dataset, warnings, year, onYear, prefs, onPrefs, onStart, onBack, onImport, onClear, yearOptions, onPrivacy, loading }: Props) {
+  const native = !!yearOptions
+  const years: { year: number; calls: number | null }[] = useMemo(
+    () => yearOptions ?? availableYears(dataset.records).map((y: YearInfo) => ({ year: y.year, calls: y.calls })),
+    [dataset, yearOptions],
+  )
   // Kontakte ohne Ausblendungen berechnen, damit man sie wieder einblenden kann
   const stats = useMemo(
     () => computeStats(dataset.records, { year, renames: prefs.renames }),
@@ -70,11 +80,21 @@ export function Setup({ dataset, warnings, year, onYear, prefs, onPrefs, onStart
 
         <div className="setup">
           <Reveal>
-            <span className="eyebrow">{dataset.isDemo ? 'Demo-Daten' : 'Schritt 2 von 2'}</span>
+            <span className="eyebrow">{dataset.isDemo ? 'Demo-Daten' : native ? `Dein Jahr ${year}` : 'Schritt 2 von 2'}</span>
             <h1 className="page-title">Alles bereit! 🎉</h1>
             <p className="page-lead">
-              {fmt(dataset.records.length)} Einträge vom {formatShortDate(range[0])} bis {formatShortDate(range[1])}.
-              {dataset.sources.length > 0 && <> Quelle: {dataset.sources.join(', ')}.</>}
+              {native && !dataset.isDemo ? (
+                <>
+                  {fmt(dataset.records.length)} Einträge aus deinem Anrufverlauf {year} – ausgewertet nur auf diesem Handy.
+                </>
+              ) : dataset.records.length > 0 ? (
+                <>
+                  {fmt(dataset.records.length)} Einträge vom {formatShortDate(range[0])} bis {formatShortDate(range[1])}.
+                  {dataset.sources.length > 0 && <> Quelle: {dataset.sources.join(', ')}.</>}
+                </>
+              ) : (
+                <>Für {year} wurden keine Anrufe gefunden.</>
+              )}
             </p>
           </Reveal>
 
@@ -103,28 +123,24 @@ export function Setup({ dataset, warnings, year, onYear, prefs, onPrefs, onStart
 
           <Reveal delay={0.15}>
             <p className="section-label" style={{ marginTop: 22 }}>
-              Welcher Zeitraum?
+              Welches Jahr?
             </p>
             <div className="year-chips">
               {years.map((y) => (
-                <button key={y.year} className="chip" aria-pressed={year === y.year} onClick={() => onYear(y.year)}>
+                <button key={y.year} className="chip" aria-pressed={year === y.year} onClick={() => onYear(y.year)} disabled={loading}>
                   {y.year}
-                  <small style={{ opacity: 0.7 }}>{fmt(y.calls)}</small>
+                  {y.calls !== null && <small style={{ opacity: 0.7 }}>{fmt(y.calls)}</small>}
                 </button>
               ))}
-              {years.length > 1 && (
-                <button className="chip" aria-pressed={year === null} onClick={() => onYear(null)}>
-                  Alle Jahre
-                </button>
-              )}
             </div>
+            <p className="year-note">Dein Wrapped zeigt immer genau ein Kalenderjahr.</p>
           </Reveal>
 
           <Reveal delay={0.2}>
-            <button className="btn btn-primary btn-block" onClick={onStart} disabled={stats.totals.calls === 0} style={{ minHeight: 62, fontSize: 19 }}>
-              <PlayIcon width={20} /> Mein Wrapped starten
+            <button className="btn btn-primary btn-block" onClick={onStart} disabled={loading || stats.totals.calls === 0} style={{ minHeight: 62, fontSize: 19 }}>
+              <PlayIcon width={20} /> {loading ? 'Wird geladen …' : `Mein Wrapped ${year} starten`}
             </button>
-            {stats.totals.calls === 0 && <p className="alert alert-warn">In diesem Zeitraum gibt es keine Gespräche.</p>}
+            {!loading && stats.totals.calls === 0 && <p className="alert alert-warn">In {year} gibt es (noch) keine Gespräche.</p>}
           </Reveal>
 
           <Reveal delay={0.25}>
@@ -161,12 +177,19 @@ export function Setup({ dataset, warnings, year, onYear, prefs, onPrefs, onStart
           </Reveal>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22 }}>
-            <button className="btn btn-ghost btn-small" onClick={onImport}>
-              <UploadIcon width={16} /> Andere Datei laden
-            </button>
-            {!dataset.isDemo && (
+            {onImport && (
+              <button className="btn btn-ghost btn-small" onClick={onImport}>
+                <UploadIcon width={16} /> Andere Datei laden
+              </button>
+            )}
+            {onClear && !dataset.isDemo && (
               <button className="btn btn-ghost btn-small" onClick={onClear}>
                 <TrashIcon width={16} /> Daten von diesem Gerät löschen
+              </button>
+            )}
+            {onPrivacy && (
+              <button className="btn btn-ghost btn-small" onClick={onPrivacy}>
+                <LockIcon width={16} /> Datenschutz
               </button>
             )}
           </div>

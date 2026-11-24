@@ -533,6 +533,11 @@ a {
   font-size: 17px;
   padding: 10px 18px;
 }
+.year-note {
+  margin: -16px 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
 .section-label {
   font-weight: 700;
   margin: 0 0 6px;
@@ -1053,7 +1058,14 @@ details.more[open] > summary::before {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
-  margin: 16px 0 6px;
+  margin: 2px 0 16px;
+}
+.social-btn.is-missing .ic {
+  opacity: 0.4;
+  filter: grayscale(0.7);
+}
+.share-actions.is-native .btn-ghost {
+  grid-column: 1 / -1;
 }
 .social-btn {
   display: grid;
@@ -1814,4 +1826,88 @@ details.more[open] > summary::before {
     width: 42px;
     height: 42px;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Android-App                                                          */
+/* ------------------------------------------------------------------ */
+
+.native-home .page-inner {
+  max-width: 560px;
+}
+.native-title {
+  font-size: clamp(40px, 12vw, 64px);
+}
+.consent {
+  display: grid;
+  gap: 14px;
+  margin-top: 6px;
+}
+.consent h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.consent p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.consent ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.consent li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.45;
+}
+.consent li svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--lime);
+}
+.consent-privacy {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(214, 255, 59, 0.1);
+  border: 1px solid rgba(214, 255, 59, 0.25);
+  color: #ecffb0 !important;
+}
+.consent-privacy svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+.native-footer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+.native-footer button {
+  border: 0;
+  background: none;
+  padding: 6px 4px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.spinner.small {
+  width: 20px;
+  height: 20px;
+  border-width: 3px;
 }
