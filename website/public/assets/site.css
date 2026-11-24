@@ -61,7 +61,12 @@ a {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
+}
+
+main {
+  overflow-x: clip;
 }
 
 :focus-visible {
@@ -256,7 +261,7 @@ img {
 .store .soon {
   position: absolute;
   top: -10px;
-  right: -8px;
+  right: 12px;
   padding: 4px 9px;
   border-radius: 999px;
   background: var(--lime);
@@ -319,12 +324,13 @@ h3 {
   margin: 14px 0 20px;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(44px, 9vw, 92px);
-  line-height: 0.96;
+  font-size: clamp(40px, 8.4vw, 76px);
+  line-height: 0.98;
   letter-spacing: -0.04em;
 }
 .hero h1 .accent {
   color: var(--lime);
+  white-space: nowrap;
 }
 .hero h1 .outline {
   color: transparent;
@@ -462,7 +468,17 @@ section {
 .highlights {
   display: grid;
   gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  grid-template-columns: 1fr;
+}
+@media (min-width: 560px) {
+  .highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .highlights {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 .hl {
   position: relative;
