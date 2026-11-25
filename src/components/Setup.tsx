@@ -2,6 +2,7 @@ import type { PermissionState } from '@capacitor/core'
 import { useMemo } from 'react'
 import type { CallRecord, Dataset } from '../lib/types'
 import type { Prefs } from '../lib/storage'
+import { sfx } from '../lib/sound'
 import { availableYears, computeStats, type YearInfo } from '../lib/stats'
 import { fmt, formatShortDate } from '../lib/format'
 import { Avatar } from './Avatar'
@@ -41,6 +42,8 @@ interface Props {
   /** App: Hinweis zum Datenschutz öffnen */
   onPrivacy?: () => void
   loading?: boolean
+  /** Jahresauswahl anzeigen (in der App vorerst ausgeblendet) */
+  showYears?: boolean
 }
 
 export function Setup({
@@ -60,6 +63,7 @@ export function Setup({
   yearOptions,
   onPrivacy,
   loading,
+  showYears = true,
 }: Props) {
   const native = !!yearOptions
   const years: { year: number; calls: number | null }[] = useMemo(
@@ -154,23 +158,34 @@ export function Setup({
 
           {savedOnly && <SavedOnlyCard option={savedOnly} disabled={loading} />}
 
-          <Reveal delay={0.15}>
-            <p className="section-label" style={{ marginTop: 22 }}>
-              Welches Jahr?
-            </p>
-            <div className="year-chips">
-              {years.map((y) => (
-                <button key={y.year} className="chip" aria-pressed={year === y.year} onClick={() => onYear(y.year)} disabled={loading}>
-                  {y.year}
-                  {y.calls !== null && <small style={{ opacity: 0.7 }}>{fmt(y.calls)}</small>}
-                </button>
-              ))}
-            </div>
-            <p className="year-note">Dein Wrapped zeigt immer genau ein Kalenderjahr.</p>
-          </Reveal>
+          {showYears && (
+            <Reveal delay={0.15}>
+              <p className="section-label" style={{ marginTop: 22 }}>
+                Welches Jahr?
+              </p>
+              <div className="year-chips">
+                {years.map((y) => (
+                  <button key={y.year} className="chip" aria-pressed={year === y.year} onClick={() => onYear(y.year)} disabled={loading}>
+                    {y.year}
+                    {y.calls !== null && <small style={{ opacity: 0.7 }}>{fmt(y.calls)}</small>}
+                  </button>
+                ))}
+              </div>
+              <p className="year-note">Dein Wrapped zeigt immer genau ein Kalenderjahr.</p>
+            </Reveal>
+          )}
 
           <Reveal delay={0.2}>
-            <button className="btn btn-primary btn-block" onClick={onStart} disabled={loading || stats.totals.calls === 0} style={{ minHeight: 62, fontSize: 19 }}>
+            <button
+              className="btn btn-primary btn-block"
+              onClick={() => {
+                // Tippen auf „Starten“ gibt die Tonausgabe frei (Autoplay-Regeln)
+                sfx.unlock()
+                onStart()
+              }}
+              disabled={loading || stats.totals.calls === 0}
+              style={{ minHeight: 62, fontSize: 19, marginTop: showYears ? 0 : 6 }}
+            >
               <PlayIcon width={20} /> {loading ? 'Wird geladen …' : `Mein Wrapped ${year} starten`}
             </button>
             {!loading && stats.totals.calls === 0 && <p className="alert alert-warn">In {year} gibt es (noch) keine Gespräche.</p>}

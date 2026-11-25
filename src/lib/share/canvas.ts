@@ -137,7 +137,7 @@ export function cordPath(ctx: CanvasRenderingContext2D, x0: number, y0: number, 
   ctx.restore()
 }
 
-function sparkle(ctx: CanvasRenderingContext2D, x: number, y: number, r: number): void {
+export function sparkle(ctx: CanvasRenderingContext2D, x: number, y: number, r: number): void {
   ctx.beginPath()
   ctx.moveTo(x, y - r)
   ctx.quadraticCurveTo(x, y, x + r, y)
@@ -147,9 +147,28 @@ function sparkle(ctx: CanvasRenderingContext2D, x: number, y: number, r: number)
   ctx.fill()
 }
 
+/** Bereich der Karte, den die Deko freihalten soll (Inhalt, Kopf- und Fußzeile). */
+export interface DecorSpace {
+  /** Ober- und Unterkante des Inhalts */
+  contentTop: number
+  contentBottom: number
+  /** Ab hier bzw. bis hier stehen Kopf- und Fußzeile */
+  headerBottom: number
+  footerTop: number
+}
+
+/** Wie CSS `linear-gradient(<angle>deg, …)` – damit Karten und Slides gleich aussehen. */
+export function cssLinearGradient(ctx: CanvasRenderingContext2D, w: number, h: number, angleDeg: number): CanvasGradient {
+  const a = (angleDeg * Math.PI) / 180
+  const dx = Math.sin(a)
+  const dy = -Math.cos(a)
+  const half = (Math.abs(w * dx) + Math.abs(h * dy)) / 2
+  return ctx.createLinearGradient(w / 2 - dx * half, h / 2 - dy * half, w / 2 + dx * half, h / 2 + dy * half)
+}
+
 /** Hintergrund mit Verlauf, Deko-Motiv und feiner Körnung. */
-export function drawBackground(ctx: CanvasRenderingContext2D, w: number, h: number, theme: Theme, decor: Decor, seed = 1): void {
-  const g = ctx.createLinearGradient(0, 0, w, h)
+export function drawBackground(ctx: CanvasRenderingContext2D, w: number, h: number, theme: Theme, decor: Decor, seed = 1, space?: DecorSpace): void {
+  const g = cssLinearGradient(ctx, w, h, 160)
   g.addColorStop(0, theme.bg)
   g.addColorStop(1, theme.bg2)
   ctx.fillStyle = g
@@ -171,21 +190,42 @@ export function drawBackground(ctx: CanvasRenderingContext2D, w: number, h: numb
       break
     }
     case 'cord': {
-      ctx.strokeStyle = withAlpha(theme.accent2, 0.55)
-      ctx.lineWidth = 14
-      ctx.lineCap = 'round'
-      cordPath(ctx, -60, h * 0.86, w + 140, 11, 60, -0.12)
-      ctx.stroke()
+      // Telefonkabel waagerecht in den größten freien Streifen – nie durch den Text
+      const lw = 14
+      const free: [number, number][] = space
+        ? [
+            [space.contentBottom + 36, space.footerTop - 24],
+            [space.headerBottom + 24, space.contentTop - 36],
+          ]
+        : [[h * 0.8, h * 0.92]]
+      // Am liebsten unter dem Text (wie in der Slide), sonst im größeren Streifen
+      const size = (b: [number, number]) => b[1] - b[0]
+      const [y0, y1] = size(free[0]) >= 2 * 60 + lw ? free[0] : free.reduce((best, b) => (size(b) > size(best) ? b : best))
+      const r = Math.min(60, (y1 - y0 - lw) / 2)
+      if (r >= 22) {
+        ctx.strokeStyle = withAlpha(theme.accent2, 0.55)
+        ctx.lineWidth = lw
+        ctx.lineCap = 'round'
+        cordPath(ctx, -60, (y0 + y1) / 2, w + 140, 11, r)
+        ctx.stroke()
+      }
       break
     }
     case 'waves': {
-      ctx.fillStyle = withAlpha(theme.accent2, 0.4)
-      const n = 26
+      // Wie in der Slide: Equalizer-Balken unten, halbtransparent in der Deko-Farbe
+      ctx.fillStyle = withAlpha(theme.accent2, 0.5)
+      const n = 22
+      const u = w / 100
       const bw = w / n
-      for (let i = 0; i < n; i++) {
-        const bh = (0.25 + 0.75 * Math.abs(Math.sin(i * 0.7 + rand() * 0.8))) * Math.min(h * 0.14, 230)
-        roundRect(ctx, i * bw + bw * 0.2, h - bh - h * 0.06, bw * 0.6, bh, bw * 0.3)
-        ctx.fill()
+      const bottom = space ? space.footerTop - 24 : h - 4 * u
+      const room = space ? bottom - (space.contentBottom + 28) : 36 * u
+      const scale = Math.min(1, room / (36 * u))
+      if (scale >= 0.3) {
+        for (let i = 0; i < n; i++) {
+          const bh = (14 + 22 * Math.abs(Math.sin(i * 0.7))) * u * scale
+          roundRect(ctx, i * bw + bw * 0.2, bottom - bh, bw * 0.6, bh, Math.min(bw * 0.3, bh / 2))
+          ctx.fill()
+        }
       }
       break
     }
@@ -203,9 +243,21 @@ export function drawBackground(ctx: CanvasRenderingContext2D, w: number, h: numb
       break
     }
     case 'sparkles': {
-      for (let i = 0; i < 22; i++) {
-        ctx.fillStyle = withAlpha(i % 3 ? theme.accent2 : theme.accent, 0.3 + rand() * 0.5)
-        sparkle(ctx, rand() * w, rand() * h, 10 + rand() * 34)
+      // Sterne rahmen den Inhalt ein – keiner landet auf Text oder Grafiken
+      let drawn = 0
+      for (let i = 0; i < 80 && drawn < 22; i++) {
+        const alpha = 0.3 + rand() * 0.5
+        const x = rand() * w
+        const y = rand() * h
+        const r = 10 + rand() * 34
+        const onContent =
+          space && y + r > space.contentTop - 24 && y - r < space.contentBottom + 24 && x + r > w * 0.07 && x - r < w * 0.93
+        // Kopf- und Fußzeile ebenfalls frei lassen
+        const onFrame = space && (y - r < space.headerBottom + 16 || y + r > space.footerTop - 16)
+        if (onContent || onFrame) continue
+        ctx.fillStyle = withAlpha(drawn % 3 ? theme.accent2 : theme.accent, alpha)
+        sparkle(ctx, x, y, r)
+        drawn++
       }
       break
     }

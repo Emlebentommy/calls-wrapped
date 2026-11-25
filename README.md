@@ -4,6 +4,7 @@
 Wie ein Jahresrückblick für Musik, nur für deine Anrufe: Mit wem hast du am häufigsten telefoniert? Mit wem am längsten? Was war dein Rekord-Gespräch? Und welcher Telefon-Typ bist du?
 
 - 🎬 **Animierte Story** im Vollbild – tippen zum Blättern, gedrückt halten zum Pausieren
+- 🔊 **Soundeffekte** passend zu jeder Animation (Rattern beim Hochzählen, Trommelwirbel, Konfetti …) – live erzeugt mit der Web Audio API, ohne Audiodateien; abschaltbar über das Lautsprecher-Symbol
 - 📊 **14 Highlights**: Minuten, Gespräche, deine Nr. 1, Top 5, meiste Gesprächszeit, längstes Gespräch, Uhrzeiten, Rekordmonat & -tag, längste Serie, verpasste Anrufe, Telefon-Typ und eine Zusammenfassung
 - 📲 **Direkt teilen**: Jede Slide als Grafik für Instagram-/WhatsApp-Story (9:16) oder als Post (4:5) – über das Teilen-Menü des Handys in Instagram, WhatsApp, TikTok, Snapchat, Facebook, X, Telegram …
 - 🙈 **„Namen kürzen“**: Auf geteilten Grafiken auf Wunsch nur Initialen; Telefonnummern werden immer maskiert
@@ -122,12 +123,13 @@ src/
     personality.ts  „Telefon-Typ“
     slides.ts     Welche Slides es gibt (Reihenfolge, Farben, Motive)
     share/        Teilen-Grafiken (Canvas, 1080×1920 bzw. 1080×1350) und Teilen-Logik
+    sound.ts      Soundeffekte (Web Audio API, Kompressor + Hall; Platz für einen späteren Musik-Bus)
     demo.ts       Erfundene Demo-Daten (deterministisch)
   components/     Startseite, Import, Einstellungen, Story, Slides, Teilen-Menü, Galerie
 tests/            Unit-Tests (Vitest) und Browser-Tests (Playwright)
 ```
 
-Technik: React 19, TypeScript, Vite, Motion (Animationen), sql.js (SQLite im Browser), Canvas-API für die Grafiken, Web Share API zum Teilen.
+Technik: React 19, TypeScript, Vite, Motion (Animationen), Web Audio API (Soundeffekte), sql.js (SQLite im Browser), Canvas-API für die Grafiken, Web Share API zum Teilen.
 
 ## Veröffentlichen (GitHub Pages)
 

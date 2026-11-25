@@ -28,7 +28,8 @@ import {
   setSpacing,
   withAlpha,
   wrapLines,
-  cordPath,
+  sparkle,
+  type DecorSpace,
 } from './canvas'
 
 export type CardFormat = 'story' | 'post'
@@ -262,6 +263,9 @@ function drawBlock(
         const a = (i / 24) * Math.PI * 2 - Math.PI / 2
         ctx.fillText(label, ccx + Math.cos(a) * r * 0.2, ccy + Math.sin(a) * r * 0.2)
       }
+      // Stern in der Mitte des Zifferblatts (wie in der Slide)
+      ctx.fillStyle = theme.accent2
+      sparkle(ctx, ccx, ccy, r * 0.09)
       ctx.restore()
       break
     }
@@ -292,10 +296,9 @@ function drawBlock(
     case 'facts': {
       b.items.forEach((text, i) => {
         const fy = y + i * 86 * k
+        // Wie in der Slide: leicht getönt und durchscheinend
         roundRect(ctx, x, fy, width, 70 * k, 35 * k)
-        ctx.fillStyle = theme.bg
-        ctx.fill()
-        ctx.fillStyle = withAlpha(theme.fg, 0.14)
+        ctx.fillStyle = withAlpha(theme.fg, 0.13)
         ctx.fill()
         ctx.fillStyle = theme.fg
         ctx.textAlign = 'left'
@@ -309,7 +312,13 @@ function drawBlock(
   }
 }
 
-function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, theme: Theme, period: string): { top: number; bottom: number } {
+/** Kopf- und Fußzeile; Inhalt steht zwischen CONTENT_TOP und h − CONTENT_BOTTOM. */
+const CONTENT_TOP = 190
+const CONTENT_BOTTOM = 150
+const HEADER_BOTTOM = 128
+const FOOTER_TOP = 104
+
+function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, theme: Theme, period: string): void {
   ctx.textBaseline = 'top'
   ctx.textAlign = 'left'
   ctx.fillStyle = theme.fg
@@ -326,18 +335,13 @@ function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, theme: T
   ctx.textAlign = 'center'
   ctx.fillText(period, w - PAD - pw / 2, 80)
 
-  ctx.textAlign = 'left'
   ctx.font = font(600, 30)
   ctx.fillStyle = withAlpha(theme.fg, 0.85)
-  ctx.fillText('#CallsWrapped', PAD, h - 104)
-  ctx.save()
-  ctx.strokeStyle = withAlpha(theme.fg, 0.85)
-  ctx.lineWidth = 5
-  ctx.lineCap = 'round'
-  cordPath(ctx, w - PAD - 230, h - 88, 230, 6, 14)
-  ctx.stroke()
-  ctx.restore()
-  return { top: 190, bottom: h - 150 }
+  ctx.textAlign = 'left'
+  ctx.fillText('#CallsWrapped', PAD, h - FOOTER_TOP)
+  ctx.textAlign = 'right'
+  ctx.fillText('calls-wrapped.de', w - PAD, h - FOOTER_TOP)
+  ctx.textAlign = 'left'
 }
 
 // ---------------------------------------------------------------------------
@@ -640,10 +644,13 @@ export async function renderCard(slide: SlideDef, s: WrappedStats, o: CardOption
   canvas.height = h
   const ctx = canvas.getContext('2d')!
   const theme = slide.theme
-  drawBackground(ctx, w, h, theme, slide.decor, slide.kind.length * 31)
-  const { top, bottom } = drawFrame(ctx, w, h, theme, periodLabel(s))
+  const seed = slide.kind.length * 31
+  const top = CONTENT_TOP
+  const bottom = h - CONTENT_BOTTOM
 
   if (slide.kind === 'summary') {
+    drawBackground(ctx, w, h, theme, slide.decor, seed)
+    drawFrame(ctx, w, h, theme, periodLabel(s))
     drawSummary(ctx, w, top, bottom, s, theme, o)
     return canvas
   }
@@ -660,6 +667,10 @@ export async function renderCard(slide: SlideDef, s: WrappedStats, o: CardOption
     k *= Math.max(0.6, (avail / total) * 0.98)
   }
   let y = top + Math.max(0, (avail - total) / 2)
+  // Erst den Inhalt vermessen, dann die Deko so legen, dass sie den Text nicht berührt
+  const space: DecorSpace = { contentTop: y, contentBottom: y + total, headerBottom: HEADER_BOTTOM, footerTop: h - FOOTER_TOP }
+  drawBackground(ctx, w, h, theme, slide.decor, seed, space)
+  drawFrame(ctx, w, h, theme, periodLabel(s))
   layout.blocks.forEach((b, i) => {
     if (i) y += gap * k
     drawBlock(ctx, b, PAD, y, width, k, theme, layout.align)

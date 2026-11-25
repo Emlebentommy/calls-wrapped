@@ -87,21 +87,28 @@ export const Decor = memo(function Decor({ kind, theme }: { kind: DecorKind; the
           <div className="d-blob" style={{ background: theme.accent, left: '10%', bottom: '-20%', animationDelay: '-8s' }} />
         </div>
       )
-    case 'sparkles':
+    case 'sparkles': {
+      // Sterne nur am Rand – sie rahmen den Inhalt ein und landen nie auf Text oder Grafiken
+      const stars: { x: number; y: number; r: number; delay: number; duration: number }[] = []
+      for (let i = 0; i < 200 && stars.length < 18; i++) {
+        const x = rand() * W
+        const y = rand() * H
+        const r = 1.5 + rand() * 3.5
+        const delay = -rand() * 3
+        const duration = 2 + rand() * 2.5
+        const onContent = x + r > 8 && x - r < W - 8 && y + r > 24 && y - r < H - 28
+        if (!onContent) stars.push({ x, y, r, delay, duration })
+      }
       return (
         <svg className="slide-decor" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
-          {Array.from({ length: 18 }, (_, i) => (
-            <g
-              key={i}
-              className="d-twinkle"
-              fill={i % 3 ? c : theme.accent}
-              style={{ animationDelay: `${-rand() * 3}s`, animationDuration: `${2 + rand() * 2.5}s` }}
-            >
-              <Sparkle x={rand() * W} y={rand() * H} r={1.5 + rand() * 3.5} />
+          {stars.map((st, i) => (
+            <g key={i} className="d-twinkle" fill={i % 3 ? c : theme.accent} style={{ animationDelay: `${st.delay}s`, animationDuration: `${st.duration}s` }}>
+              <Sparkle x={st.x} y={st.y} r={st.r} />
             </g>
           ))}
         </svg>
       )
+    }
     case 'sunburst':
       return (
         <svg className="slide-decor" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">

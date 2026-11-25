@@ -2,9 +2,11 @@ import confettiLib from 'canvas-confetti'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { SlideDef } from '../lib/slides'
+import { sfx } from '../lib/sound'
 import type { WrappedStats } from '../lib/stats'
-import { ChevronLeft, ChevronRight, CloseIcon, PauseIcon, PhoneIcon, PlayIcon, ShareIcon } from './icons'
+import { ChevronLeft, ChevronRight, CloseIcon, PauseIcon, PhoneIcon, PlayIcon, ShareIcon, SoundOffIcon, SoundOnIcon } from './icons'
 import { SLIDE_COMPONENTS } from './slides/Slides'
+import { SoundContext, useSoundMuted } from './sound'
 
 interface Props {
   stats: WrappedStats
@@ -41,7 +43,22 @@ export function Story({ stats, slides, externalPause, onClose, onShare, onGaller
   const pausedRef = useRef(paused)
   useEffect(() => {
     pausedRef.current = paused
+    // Pausiert = stumm (die Animationen laufen weiter, die Töne bleiben im Takt)
+    sfx.setPaused(paused)
   }, [paused])
+  const [muted, setMuted] = useSoundMuted()
+
+  // Slide-Wechsel: Töne der alten Slide ausblenden, „Whoosh“ für die neue
+  const firstSlide = useRef(true)
+  useEffect(() => {
+    if (firstSlide.current) {
+      firstSlide.current = false
+      return
+    }
+    sfx.stopAll()
+    sfx.play('whoosh')
+  }, [index, run])
+  useEffect(() => () => sfx.stopAll(), [])
 
   const slide = slides[index]
 
@@ -102,6 +119,7 @@ export function Story({ stats, slides, externalPause, onClose, onShare, onGaller
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (externalPause) return
+      sfx.unlock()
       if (e.key === 'ArrowRight') next()
       else if (e.key === 'ArrowLeft') prev()
       else if (e.key === ' ') {
@@ -135,6 +153,7 @@ export function Story({ stats, slides, externalPause, onClose, onShare, onGaller
   const press = useRef<{ t: number; timer: number } | null>(null)
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) return
+    sfx.unlock()
     const timer = window.setTimeout(() => setHolding(true), 220)
     press.current = { t: performance.now(), timer }
   }
@@ -169,29 +188,31 @@ export function Story({ stats, slides, externalPause, onClose, onShare, onGaller
         <ChevronRight />
       </button>
       <div className="story-frame" ref={frameRef}>
-        <AnimatePresence initial={false} custom={dir}>
-          <motion.div
-            key={`${index}-${run}`}
-            custom={dir}
-            variants={variants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            style={{ position: 'absolute', inset: 0, zIndex: 11, pointerEvents: 'none' }}
-          >
-            <Comp
-              stats={stats}
-              slide={slide}
-              confetti={confetti}
-              onShare={() => onShare(index)}
-              onGallery={onGallery}
-              onReplay={() => go(0)}
-              onHome={onHome}
-              endAction={endAction}
-            />
-          </motion.div>
-        </AnimatePresence>
+        <SoundContext.Provider value>
+          <AnimatePresence initial={false} custom={dir}>
+            <motion.div
+              key={`${index}-${run}`}
+              custom={dir}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              style={{ position: 'absolute', inset: 0, zIndex: 11, pointerEvents: 'none' }}
+            >
+              <Comp
+                stats={stats}
+                slide={slide}
+                confetti={confetti}
+                onShare={() => onShare(index)}
+                onGallery={onGallery}
+                onReplay={() => go(0)}
+                onHome={onHome}
+                endAction={endAction}
+              />
+            </motion.div>
+          </AnimatePresence>
+        </SoundContext.Provider>
 
         <canvas ref={confettiRef} className="confetti-canvas" />
 
@@ -232,6 +253,15 @@ export function Story({ stats, slides, externalPause, onClose, onShare, onGaller
             </span>
           )}
           <div className="actions">
+            <button
+              className="icon-btn"
+              style={{ color: '#fff' }}
+              onClick={() => setMuted(!muted)}
+              aria-label={muted ? 'Ton einschalten' : 'Ton ausschalten'}
+              aria-pressed={!muted}
+            >
+              {muted ? <SoundOffIcon /> : <SoundOnIcon />}
+            </button>
             <button
               className="icon-btn"
               style={{ color: '#fff' }}

@@ -30,9 +30,9 @@ test('Freigabe des Anrufverlaufs → nur ein Jahr → Story → direkt bei Insta
   await expect(page.getByRole('button', { name: /Kontakte freigeben/ })).toHaveCount(0)
   const year = new Date().getMonth() >= 1 ? new Date().getFullYear() : new Date().getFullYear() - 1
   await expect(page.getByText(new RegExp(`Einträge aus deinem Anrufverlauf ${year}`))).toBeVisible()
-  // Nur Jahres-Chips, keine „Alle Jahre“-Option
+  // Jahresauswahl ist in der App vorerst ausgeblendet
+  await expect(page.getByText('Welches Jahr?')).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Alle Jahre/ })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: new RegExp(`^${year}`) })).toHaveAttribute('aria-pressed', 'true')
 
   await page.getByRole('button', { name: new RegExp(`Mein Wrapped ${year} starten`) }).click()
   await expect(page.locator('.story-progress > div').first()).toBeVisible()
@@ -141,4 +141,36 @@ test('Dauerhaft abgelehnte Kontakte: über die Einstellungen erlauben', async ({
   await expect(page.getByRole('button', { name: /In den Einstellungen erlauben/ })).toHaveCount(0)
   await page.locator('summary', { hasText: 'Namen anpassen' }).click()
   await expect(page.locator('.contact-row .avatar.has-photo img').first()).toBeVisible()
+})
+
+test('Töne lassen sich in der Story aus- und wieder einschalten', async ({ page }) => {
+  const errors = collectErrors(page)
+  await page.goto('./?perm=granted')
+  await page.getByRole('button', { name: /starten/ }).click()
+  const off = page.getByRole('button', { name: 'Ton ausschalten' })
+  await expect(off).toHaveAttribute('aria-pressed', 'true')
+  // Die Tonausgabe läuft nach dem Tippen auf „Starten“
+  await page.waitForTimeout(1500)
+  await off.click()
+  await expect(page.getByRole('button', { name: 'Ton einschalten' })).toHaveAttribute('aria-pressed', 'false')
+
+  // Bleibt auf dem Gerät gemerkt
+  await page.reload()
+  await page.getByRole('button', { name: /starten/ }).click()
+  await expect(page.getByRole('button', { name: 'Ton einschalten' })).toBeVisible()
+  await page.getByRole('button', { name: 'Ton einschalten' }).click()
+  await expect(page.getByRole('button', { name: 'Ton ausschalten' })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('Stoppuhr: der Zeiger dreht sich um die Mitte der Uhr', async ({ page }) => {
+  await page.goto('./?perm=granted')
+  await page.getByRole('button', { name: /starten/ }).click()
+  // Zur Rekord-Slide blättern
+  for (let i = 0; i < 12 && (await page.locator('.slide-longestCall').count()) === 0; i++) {
+    await page.keyboard.press('ArrowRight')
+    await page.waitForTimeout(80)
+  }
+  const hand = page.locator('.slide-longestCall .stopwatch g[transform]').last()
+  await expect.poll(async () => (await hand.getAttribute('transform')) ?? '', { timeout: 5000 }).toMatch(/^rotate\([1-9][\d.]* 50 56\)$/)
 })

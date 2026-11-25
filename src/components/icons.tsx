@@ -109,6 +109,20 @@ export const EyeIcon = (p: P) => (
   </svg>
 )
 
+export const SoundOnIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M11 5 6 9H2v6h4l5 4V5z" />
+    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+    <path d="M19 5a10 10 0 0 1 0 14" />
+  </svg>
+)
+export const SoundOffIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M11 5 6 9H2v6h4l5 4V5z" />
+    <path d="m22 9-6 6" />
+    <path d="m16 9 6 6" />
+  </svg>
+)
 export const HomeIcon = (p: P) => (
   <svg {...base(p)}>
     <path d="M3 10.5 12 3l9 7.5" />

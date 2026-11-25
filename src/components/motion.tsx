@@ -1,5 +1,6 @@
 import { animate, motion, useReducedMotion, type Transition } from 'motion/react'
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useSfxPlayer } from './sound'
 
 export const ease = [0.22, 1, 0.36, 1] as const
 
@@ -34,7 +35,11 @@ export function Reveal({
   )
 }
 
-/** Text Wort für Wort aus einer Maske schieben. */
+/**
+ * Text Wort für Wort aus einer Maske schieben.
+ * Gedreht wird um die linke untere Ecke und weit genug unterhalb der Maske gestartet –
+ * sonst ragen bei langen Wörtern schon vor dem Start Ecken in den sichtbaren Bereich.
+ */
 export function WordReveal({
   text,
   delay = 0,
@@ -57,7 +62,8 @@ export function WordReveal({
         <Fragment key={i}>
           <span className="word-mask" aria-hidden>
             <motion.span
-              initial={reduce ? { opacity: 0 } : { y: '110%', rotate: 6 }}
+              style={{ transformOrigin: '0% 100%' }}
+              initial={reduce ? { opacity: 0 } : { y: '135%', rotate: 6 }}
               animate={reduce ? { opacity: 1 } : { y: '0%', rotate: 0 }}
               transition={{ duration: 0.75, delay: delay + i * stagger, ease }}
             >
@@ -71,7 +77,10 @@ export function WordReveal({
   )
 }
 
-/** Zahl, die hochzählt. */
+/**
+ * Zahl, die hochzählt – mit Rattern, das zum Ende hin langsamer wird, und einem „Ding“ am Schluss.
+ * `sound`: 'ticks' (Rattern + Ding), 'ding' (nur Ding) oder false.
+ */
 export function CountUp({
   value,
   duration = 2,
@@ -79,6 +88,8 @@ export function CountUp({
   format = (n: number) => new Intl.NumberFormat('de-DE').format(Math.round(n)),
   className,
   style,
+  sound = 'ticks',
+  dingPitch = 1,
 }: {
   value: number
   duration?: number
@@ -86,23 +97,43 @@ export function CountUp({
   format?: (n: number) => string
   className?: string
   style?: CSSProperties
+  sound?: 'ticks' | 'ding' | false
+  dingPitch?: number
 }) {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLSpanElement>(null)
+  const play = useSfxPlayer()
   useEffect(() => {
     const el = ref.current
     if (!el) return
     if (reduce) {
       el.textContent = format(value)
-      return
+      const t = sound ? window.setTimeout(() => play('ding', { pitch: dingPitch }), delay * 1000) : 0
+      return () => clearTimeout(t)
     }
     el.textContent = format(0)
+    let lastText = format(0)
+    let lastTick = -Infinity
     const controls = animate(0, value, {
       duration,
       delay,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => {
-        el.textContent = format(v)
+        const text = format(v)
+        el.textContent = text
+        if (sound === 'ticks' && text !== lastText) {
+          const progress = value > 0 ? v / value : 1
+          const now = performance.now()
+          // Abstand wächst mit dem Fortschritt: schnelles Rattern, das ausläuft
+          if (now - lastTick >= 35 + 200 * progress * progress) {
+            lastTick = now
+            play('tick', { pitch: 0.9 + 0.3 * progress })
+          }
+        }
+        lastText = text
+      },
+      onComplete: () => {
+        if (sound) play('ding', { pitch: dingPitch })
       },
     })
     return () => controls.stop()

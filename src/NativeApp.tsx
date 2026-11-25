@@ -300,6 +300,7 @@ export default function NativeApp() {
           year={year}
           onYear={changeYear}
           yearOptions={yearOptions}
+          showYears={false}
           loading={loading}
           prefs={prefs}
           onPrefs={setPrefs}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { numberKey } from '../src/lib/phone'
+import { pentatonic } from '../src/lib/sound'
 import type { CallRecord } from '../src/lib/types'
 import {
   applyContacts,
@@ -81,5 +82,12 @@ describe('Android-Anbindung', () => {
     expect(packageFor('whatsapp', ['com.whatsapp.w4b'])).toBe('com.whatsapp.w4b')
     expect(packageFor('instagram', [])).toBeUndefined()
     expect(installedBrands(['com.instagram.android', 'org.telegram.messenger'])).toEqual(['instagram', 'telegram'])
+  })
+})
+
+describe('Töne', () => {
+  it('bildet Stufen auf die Dur-Pentatonik ab', () => {
+    expect([0, 1, 2, 3, 4, 5, 6, 10].map(pentatonic)).toEqual([0, 2, 4, 7, 9, 12, 14, 24])
+    expect(pentatonic(-1)).toBe(-3)
   })
 })
