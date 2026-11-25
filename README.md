@@ -38,6 +38,10 @@ Das erzeugt `android/app/build/outputs/apk/debug/app-debug.apk` zum direkten Ins
 
 Ohne lokale Einrichtung: Der Workflow **Android** (`.github/workflows/android.yml`) baut bei jedem Push eine Debug-APK – unter *Actions → Android → Artifacts → calls-wrapped-debug-apk* herunterladen, aufs Handy kopieren und installieren (Installation aus unbekannten Quellen erlauben).
 
+### Testversion zum Download
+
+Unter einer nicht verlinkten Adresse (`website/public/download-bmez3k7s/`, per `X-Robots-Tag` und `robots`-Meta von Suchmaschinen ausgeschlossen) liegt die aktuelle APK zum direkten Installieren. Für eine neue Version: APK bauen, als `calls-wrapped-<version>.apk` in diesen Ordner legen, alte Datei entfernen und in `index.html` dort Link, Version, Größe und SHA-256 (`sha256sum`) anpassen. Damit Updates ohne Deinstallieren klappen, jede Version mit demselben Schlüssel signieren.
+
 ### Für Google Play
 
 1. Upload-Schlüssel erzeugen (einmalig, gut aufbewahren):
