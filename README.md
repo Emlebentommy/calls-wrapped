@@ -1,148 +1,113 @@
-# 📞 Calls Wrapped
+# Calls Wrapped
 
-**Dein Jahr am Telefon – als animierte Story zum Teilen.**
-Wie ein Jahresrückblick für Musik, nur für deine Anrufe: Mit wem hast du am häufigsten telefoniert? Mit wem am längsten? Was war dein Rekord-Gespräch? Und welcher Telefon-Typ bist du?
+**Your year on the phone, told as an animated story you can share.**
 
-- 🎬 **Animierte Story** im Vollbild – tippen zum Blättern, gedrückt halten zum Pausieren
-- 🔊 **Soundeffekte** passend zu jeder Animation (Rattern beim Hochzählen, Trommelwirbel, Konfetti …) – live erzeugt mit der Web Audio API, ohne Audiodateien; abschaltbar über das Lautsprecher-Symbol
-- 📊 **14 Highlights**: Minuten, Gespräche, deine Nr. 1, Top 5, meiste Gesprächszeit, längstes Gespräch, Uhrzeiten, Rekordmonat & -tag, längste Serie, verpasste Anrufe, Telefon-Typ und eine Zusammenfassung
-- 📲 **Direkt teilen**: Jede Slide als Grafik für Instagram-/WhatsApp-Story (9:16) oder als Post (4:5) – über das Teilen-Menü des Handys in Instagram, WhatsApp, TikTok, Snapchat, Facebook, X, Telegram …
-- 🙈 **„Namen kürzen“**: Auf geteilten Grafiken auf Wunsch nur Initialen; Telefonnummern werden immer maskiert
-- 🔒 **100 % privat**: Die Auswertung läuft komplett im Browser. Es gibt keinen Server, nichts wird hochgeladen
-- 🤖 **Android-App**: liest den Anrufverlauf direkt (nach Freigabe) – nur die Anrufe eines Jahres
-- 📱 **Web-App** zusätzlich installierbar auf dem Homescreen (PWA), funktioniert auch offline
+Like a yearly music recap, but for your calls: who did you call most, who did you talk to longest, what was your record call, and what type of caller are you? Everything is analysed on your own device.
 
-## Android-App
+Website and demo: [calls-wrapped.de](https://calls-wrapped.de). The app and the website are in German.
 
-Die Android-App liest den Anrufverlauf **direkt** – ohne Export und ohne andere Apps:
+<p align="center">
+  <img src="website/public/assets/img/screen-minutes.webp" width="19%" alt="Story slide: total minutes on the phone">
+  <img src="website/public/assets/img/screen-topContact.webp" width="19%" alt="Story slide: the contact called most often">
+  <img src="website/public/assets/img/screen-longestCall.webp" width="19%" alt="Story slide: the longest call">
+  <img src="website/public/assets/img/screen-clock.webp" width="19%" alt="Story slide: favourite time of day for calls">
+  <img src="website/public/assets/img/screen-personality.webp" width="19%" alt="Story slide: caller type">
+</p>
 
-1. App öffnen → kurze Erklärung, welche Daten gelesen werden → **„Anrufverlauf freigeben“**.
-2. Android fragt nach den Berechtigungen **„Anrufliste“** (`READ_CALL_LOG`, Pflicht) und **„Kontakte“** (`READ_CONTACTS`, freiwillig).
-3. Die App liest **nur die Anrufe eines Kalenderjahres** (Standard: laufendes Jahr, im Januar das Vorjahr; umschaltbar auf das Vorjahr) und nur Datum, Dauer, Art, Nummer und den gespeicherten Kontaktnamen. Mit Kontakte-Freigabe gleicht sie **nur diese Nummern** mit den Kontakten ab (eingespeichert?, Name, Profilbild).
-4. Schalter **„Nur eingespeicherte Kontakte“** (standardmäßig an): Anrufe von Nummern, die nicht in den Kontakten stehen, zählen nicht mit. Ohne Kontakte-Freigabe gilt als eingespeichert, was im Anrufverlauf einen Kontaktnamen hat.
-5. Story ansehen – mit den **Profilbildern** der Kontakte (nur in der App; auf den Teilen-Grafiken bleiben Initialen) und Grafiken **direkt** an Instagram, WhatsApp, TikTok, Snapchat, Facebook, X oder Telegram teilen – oder in der Galerie speichern (Bilder › Calls Wrapped).
+<p align="center"><sub>All names and numbers in the pictures are invented.</sub></p>
 
-Der Anrufverlauf wird nur im Arbeitsspeicher ausgewertet, nicht gespeichert und nicht übertragen. App-Daten sind von Cloud-Backups ausgeschlossen. Die Oberfläche der App darf per Content-Security-Policy keine Verbindungen nach außen aufbauen.
+## Features
 
-**Technik:** Capacitor 8 (echte Android-App, APK/AAB) mit eigenem nativen Plugin (`android/app/src/main/java/de/callswrapped/app/`):
-`CallLogReader` (Abfrage nur der benötigten Spalten im Jahreszeitraum), `ContactLookup` (Abgleich einzelner Nummern per `PhoneLookup`, Profilbilder quadratisch auf 256 px verkleinert), `CallsWrappedPlugin` (Berechtigungen, Teilen per Intent/FileProvider, MediaStore), Tests mit Robolectric.
+- **Animated story** with 14 slides: minutes, number of calls, top contact, top 5, longest call, time of day, record month, longest streak, missed calls, caller type and a summary. Tap to move on, hold to pause.
+- **Sound effects** for each animation. They are generated live and can be muted.
+- **Share images** in story format (9:16) or post format (4:5). Names can be shortened to initials, and phone numbers are always masked.
+- **Android app** that reads the call history directly, once you allow it.
+- **Web app** that imports an exported call list. It can be installed and works offline.
 
-### App bauen
+<p align="center">
+  <img src="website/public/assets/img/card-summary.webp" width="23%" alt="Share image: yearly summary">
+  <img src="website/public/assets/img/card-top5.webp" width="23%" alt="Share image: top five contacts">
+  <img src="website/public/assets/img/card-longest.webp" width="23%" alt="Share image: longest call">
+  <img src="website/public/assets/img/card-type.webp" width="23%" alt="Share image: caller type">
+</p>
 
-Voraussetzungen: Node.js 22+, JDK 21, Android SDK (Platform 36).
+## Which version works on my phone?
 
-```bash
-npm run android:build
-```
+| | Android | iPhone |
+|---|---|---|
+| **Android app** | Yes, from Android 7.0 | No |
+| **Web app** | Yes, with an exported call list | Yes, with an exported call list |
 
-Das erzeugt `android/app/build/outputs/apk/debug/app-debug.apk` zum direkten Installieren. Weitere Befehle: `npm run android:sync` (Oberfläche bauen und ins Android-Projekt kopieren), `npm run android:test` (native Tests), danach `npx cap open android` für Android Studio.
+Apple does not let apps read the call history, so there is no iPhone app.
 
-Ohne lokale Einrichtung: Der Workflow **Android** (`.github/workflows/android.yml`) baut bei jedem Push eine Debug-APK – unter *Actions → Android → Artifacts → calls-wrapped-debug-apk* herunterladen, aufs Handy kopieren und installieren (Installation aus unbekannten Quellen erlauben).
+## What happens to my data?
 
-### Testversion zum Download
+- The analysis runs on your device. Nothing is uploaded, and there is no tracking.
+- The Android app reads the calls of one calendar year and keeps them in memory only. It asks for the call log (required) and contacts (optional, for names and pictures).
+- The web app keeps imported data in your browser so you don't have to import it again. One button deletes it.
 
-Unter einer nicht verlinkten Adresse (`website/public/download-bmez3k7s/`, per `X-Robots-Tag` und `robots`-Meta von Suchmaschinen ausgeschlossen) liegt die aktuelle APK zum direkten Installieren. Für eine neue Version: APK bauen, als `calls-wrapped-<version>.apk` in diesen Ordner legen, alte Datei entfernen und in `index.html` dort Link, Version, Größe und SHA-256 (`sha256sum`) anpassen. Damit Updates ohne Deinstallieren klappen, jede Version mit demselben Schlüssel signieren.
+## Getting your call list into the web app
 
-### Für Google Play
+**Android:** Install *SMS Backup & Restore*, back up only your calls, and pick the resulting `calls-….xml` file. You can select several backups at once; duplicates are merged.
 
-1. Upload-Schlüssel erzeugen (einmalig, gut aufbewahren):
-   ```bash
-   keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
-   ```
-2. Entweder lokal `android/keystore.properties` anlegen (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`; wird nicht committet) und `cd android && ./gradlew bundleRelease` ausführen – oder die Repository-Secrets `CW_KEYSTORE_BASE64` (Inhalt von `base64 -w0 upload.jks`), `CW_KEYSTORE_PASSWORD`, `CW_KEY_ALIAS` und `CW_KEY_PASSWORD` setzen; dann liefert der Workflow zusätzlich ein signiertes `app-release.aab`.
-3. **Wichtig:** `READ_CALL_LOG` gehört bei Google Play zu den eingeschränkten Berechtigungen. Für die Veröffentlichung muss in der Play Console die *Berechtigungserklärung* ausgefüllt werden, und Google lässt die Berechtigung nur für bestimmte Kernfunktionen zu. Eine reine Statistik-App ist dort nicht ausdrücklich vorgesehen – eine Ablehnung ist möglich. Die Datenschutzerklärung (calls-wrapped.de/datenschutz) und die Erklärung in der App vor der Abfrage sind dafür bereits vorbereitet.
+**iPhone**, one of these:
 
-> iPhone: Apple erlaubt Apps keinen Zugriff auf die Anrufliste. Eine iOS-Version kann deshalb nur mit dem Import-Weg der Web-App arbeiten.
+- On a Mac with the same Apple ID, open `~/Library/Application Support/CallHistoryDB/` and select `CallHistory.storedata` together with `CallHistory.storedata-wal`.
+- Export the call history as CSV with a backup program such as iMazing.
 
-## So kommst du an deine Anrufliste (Web-App)
+CSV, JSON and Android's `calllog.db` also work. A `.vcf` contacts file adds names to bare numbers. To try it without your own data, open the demo mode (`#demo`) or import [this sample file](tests/fixtures/calls-beispiel.xml).
 
-### Android
-1. App **„SMS Backup & Restore“** (SyncTech) aus dem Play Store installieren.
-2. **Backup erstellen** → nur **Anrufe** auswählen → lokal speichern.
-3. In Calls Wrapped die Datei `calls-….xml` auswählen.
+## How are calls counted?
 
-> Android speichert oft nur die letzten 500–1.000 Anrufe. Hast du mehrere (automatische) Backups, wähle einfach alle gleichzeitig aus – doppelte Einträge werden erkannt und zusammengeführt.
+| Term | Meaning |
+|---|---|
+| Call | Answered or connected, longer than 0 seconds |
+| Missed | Incoming but not answered, including rejected calls and voicemail |
+| Number 1 | The person with the most calls |
+| Most time | The person with the longest total talk time |
+| Person | Numbers with the same contact name count as one person |
 
-### iPhone
-Apple erlaubt Apps keinen direkten Zugriff auf die Anrufliste. Wege, die funktionieren:
+## Run it yourself
 
-1. **Über einen Mac** mit derselben Apple-ID: Im Finder *Gehe zu → Gehe zum Ordner …* → `~/Library/Application Support/CallHistoryDB/` und `CallHistory.storedata` **plus** `CallHistory.storedata-wal` auswählen (in der `-wal`-Datei stehen oft die neuesten Anrufe – sie wird automatisch eingespielt).
-2. **Backup-Programme** wie iMazing exportieren die Anrufliste als CSV – die kann Calls Wrapped direkt lesen.
-3. Tipp: Zusätzlich die Kontakte als **.vcf** laden (Kontakte-App → Liste gedrückt halten → Exportieren), dann bekommen reine Nummern wieder Namen.
-
-### Andere Quellen
-- **CSV** (Komma, Semikolon oder Tab; deutsche oder englische Spaltennamen wie `Name`, `Nummer`, `Datum`, `Uhrzeit`, `Dauer`, `Typ`) – Spalten, Datums- und Dauerformate werden automatisch erkannt
-- **JSON**-Listen mit denselben Feldern
-- **Android-Datenbank** `calllog.db`
-- **vCard** (`.vcf`) zur Namens-Zuordnung
-
-Eine Beispieldatei mit erfundenen Daten liegt unter [`tests/fixtures/calls-beispiel.xml`](tests/fixtures/calls-beispiel.xml). Ohne eigene Daten gibt es außerdem einen **Demo-Modus** (auch direkt über `…/#demo`).
-
-## Wie wird gezählt?
-
-| Begriff | Bedeutung |
-| --- | --- |
-| Gespräch | angenommener oder verbundener Anruf mit Dauer > 0 |
-| Verpasst | eingehend, aber nicht angenommen (inkl. abgelehnt und Mailbox) |
-| Nr. 1 | Person mit den meisten Gesprächen |
-| Meiste Zeit | Person mit der längsten Gesamt-Gesprächsdauer |
-| Person | Nummern mit gleichem Kontaktnamen werden zusammengefasst (z. B. Handy + Festnetz); gleiche Nummern in verschiedenen Schreibweisen (`+49 151 …`, `0151…`) werden erkannt |
-
-Unbekannte Nummern lassen sich vor dem Start umbenennen oder ausblenden (z. B. die Mailbox). Diese Anpassungen bleiben nur auf deinem Gerät.
-
-## Entwicklung
-
-Voraussetzung: Node.js 22+
+You need Node.js 22 or newer.
 
 ```bash
 npm install
-```
-
-```bash
 npm run dev
 ```
 
-| Befehl | Zweck |
-| --- | --- |
-| `npm run dev` | Entwicklungsserver mit Hot Reload |
-| `npm run build` | Produktions-Build nach `dist/` |
-| `npm run build:single` | Alles in **eine** HTML-Datei (`dist-single/index.html`), z. B. zum Weitergeben |
-| `npm run build:native` | Oberfläche der Android-App (`dist-native/`) |
-| `npm run android:build` | Android-App bauen (Debug-APK) |
-| `npm test` | Unit-Tests (Parser, Statistik, Formatierung) |
-| `npm run test:e2e` | Browser-Tests mit Playwright für Web-App und App-Oberfläche (vorher `npm run build` und `npm run build:native`) |
-| `npm run check` | Lint + Typprüfung + Unit-Tests |
+| Command | Purpose |
+|---|---|
+| `npm run build` | Build the web app into `dist/` |
+| `npm run build:single` | Build everything into one HTML file |
+| `npm run android:build` | Build a debug APK (also needs JDK 21 and the Android SDK, platform 36) |
+| `npm run check` | Linting, type check and unit tests |
+| `npm run test:e2e` | Browser tests (run `build` and `build:native` first) |
 
-### Aufbau
+The APK ends up in `android/app/build/outputs/apk/debug/`. For a signed release build, put your keystore details in `android/keystore.properties`, which Git ignores, or in the repository secrets listed in [`android.yml`](.github/workflows/android.yml).
 
-```
-src/
-  lib/
-    parsers/      Import: Android-XML, CSV/JSON, SQLite (iPhone/Android, inkl. WAL), vCard
-    stats.ts      Auswertung: Top-Kontakte, Rekorde, Uhrzeiten, Serien …
-    personality.ts  „Telefon-Typ“
-    slides.ts     Welche Slides es gibt (Reihenfolge, Farben, Motive)
-    share/        Teilen-Grafiken (Canvas, 1080×1920 bzw. 1080×1350) und Teilen-Logik
-    sound.ts      Soundeffekte (Web Audio API, Kompressor + Hall; Platz für einen späteren Musik-Bus)
-    demo.ts       Erfundene Demo-Daten (deterministisch)
-  components/     Startseite, Import, Einstellungen, Story, Slides, Teilen-Menü, Galerie
-tests/            Unit-Tests (Vitest) und Browser-Tests (Playwright)
-```
+<details>
+<summary>Project structure</summary>
 
-Technik: React 19, TypeScript, Vite, Motion (Animationen), Web Audio API (Soundeffekte), sql.js (SQLite im Browser), Canvas-API für die Grafiken, Web Share API zum Teilen.
+| Path | Contents |
+|---|---|
+| `src/lib/parsers/` | Import of XML, CSV, JSON, SQLite and vCard files |
+| `src/lib/stats.ts` | Statistics |
+| `src/lib/slides.ts` | List of story slides |
+| `src/lib/share/` | Share images |
+| `src/components/` | User interface |
+| `android/` | Android app (Capacitor with a native plugin for the call log) |
+| `website/` | The calls-wrapped.de website |
+| `tests/` | Unit and browser tests |
 
-## Veröffentlichen (GitHub Pages)
+</details>
 
-Der Workflow `.github/workflows/deploy.yml` baut die App bei jedem Push auf den Standard-Branch und veröffentlicht sie auf GitHub Pages. Einmalig einschalten unter **Settings → Pages → Build and deployment → Source: GitHub Actions**. Danach ist die App unter `https://<benutzer>.github.io/calls-wrapped/` erreichbar – am Handy öffnen und „Zum Home-Bildschirm hinzufügen“.
+## License
 
-> Das direkte Teilen von Bildern in Apps funktioniert über die Web Share API (Android/Chrome, iOS/Safari ab iOS 15). Am Computer wird das Bild stattdessen gespeichert bzw. kopiert und die Plattform geöffnet.
+This repository has no license file yet. Until one is added, the code is public to read, but no permission to reuse or redistribute it is granted.
 
-## Datenschutz
+## Credits
 
-- Keine Server, kein Tracking, keine externen Schriften oder Skripte zur Laufzeit.
-- Importierte Daten werden nur lokal im Browser (IndexedDB) gespeichert, damit du nicht neu importieren musst – mit einem Klick auf „Daten von diesem Gerät löschen“ sind sie weg.
-- Geteilte Grafiken enthalten nie Telefonnummern im Klartext.
+Built with [React](https://react.dev), [Vite](https://vite.dev), [Capacitor](https://capacitorjs.com), [Motion](https://motion.dev), [sql.js](https://sql.js.org), [fflate](https://github.com/101arrowz/fflate) and [idb-keyval](https://github.com/jakearchibald/idb-keyval). Confetti by [canvas-confetti](https://github.com/catdad/canvas-confetti), brand icons from [Simple Icons](https://simpleicons.org), fonts [Unbounded](https://fontsource.org/fonts/unbounded) and [Space Grotesk](https://fontsource.org/fonts/space-grotesk) (SIL Open Font License). Each project keeps its own license.
 
----
-
-Calls Wrapped steht in keiner Verbindung zu Spotify, Apple, Google oder den genannten Apps. Markennamen und Logos dienen nur zur Kennzeichnung der Teilen-Ziele.
+Calls Wrapped is not affiliated with Spotify, Apple, Google or any other company named here. Brand names and logos only identify where an image can be shared.
